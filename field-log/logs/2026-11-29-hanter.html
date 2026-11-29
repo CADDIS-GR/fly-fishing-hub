@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숙원(宿願) · 2026.11.29 한터지 · CADDIS-GR LAB</title>
+<meta name="description" content="2026.11.29 한터낚시터. T&amp;T Paradigm 905-4 + SA Mastery DT5F 롱리더 완성, 그리고 19수의 기록.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/archive.css">
+<style>
+.hero h1,.hero .hero-sub{word-break:keep-all}
+:root {
+  --ink:       #1a1a1a;
+  --ink-mid:   #444;
+  --ink-soft:  #888;
+  --paper:     #f7f4ef;
+  --paper-2:   #eeeae2;
+  --water:     #4a7c6f;
+  --water-dk:  #2d5248;
+  --water-lt:  #a8c5be;
+  --accent:    #c0392b;
+  --accent-lt: #f5e6e5;
+  --gold:      #b8952a;
+  --rule:      #d6d0c4;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background-color:#e8e2d8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='6' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fff8f0' surfaceScale='1.6'%3E%3CfeDistantLight azimuth='50' elevation='65'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23p)' opacity='0.88'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:500px 500px;
+  color:var(--ink);line-height:1.7;font-size:16px;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:92vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 0 64px;overflow:hidden;
+  background:center 48%/cover no-repeat;
+  background-color:#5b5d5a;
+  background-blend-mode:multiply;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(180deg,
+      rgba(12,15,16,.52) 0%,
+      rgba(12,15,16,.38) 38%,
+      rgba(12,15,16,.24) 62%,
+      rgba(232,226,216,.70) 86%,
+      rgba(232,226,216,.96) 100%),
+    linear-gradient(90deg,
+      rgba(12,15,16,.58) 0%,
+      rgba(12,15,16,.30) 36%,
+      rgba(12,15,16,.08) 64%,
+      rgba(12,15,16,.34) 100%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero>*{position:relative;z-index:2}
+.hero-tag{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);
+  padding:56px 48px 0;margin-bottom:auto;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-tag img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4);flex-shrink:0}
+.hero h1{
+  font-family:'Noto Sans KR',sans-serif;font-weight:700;
+  font-size:clamp(38px,7vw,92px);
+  color:#fff;line-height:1.12;letter-spacing:-.02em;
+  padding:0 48px;margin-bottom:14px;
+}
+.hero-sub{
+  font-size:clamp(15px,2.2vw,20px);font-weight:300;
+  color:rgba(255,255,255,.86);padding:0 48px;margin-bottom:24px;
+  max-width:720px;
+}
+.hero-meta{
+  font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.15em;
+  color:rgba(255,255,255,.72);padding:0 48px;
+}
+.hero-wave{position:absolute;bottom:-1px;left:0;width:100%;pointer-events:none;z-index:2}
+
+/* ── WRAP ── */
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* ── SUMMARY ── */
+.summary{
+  background-color:#faf7f2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='6' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fff8f0' surfaceScale='1.2'%3E%3CfeDistantLight azimuth='50' elevation='65'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23p)' opacity='0.7'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:500px 500px;
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 4px 32px rgba(0,0,0,.08);margin:40px auto 52px;max-width:860px;padding:0 24px;
+}
+.summary-head{
+  background:var(--ink);color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 28px;margin:0 -24px;
+}
+.summary-head span{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.summary-score{font-family:'DM Serif Display',serif;font-size:34px;color:var(--gold)}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;padding:28px 4px}
+.sg-item label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:6px}
+.sg-item p{font-size:14px;color:var(--ink-mid);line-height:1.6}
+.sg-full{grid-column:1/-1}
+.pattern-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pattern-item{font-family:'DM Mono',monospace;font-size:12px;padding:4px 12px;border-radius:20px}
+.pattern-item.mid{background:#fff3cd;color:#7a5c00}
+.pattern-item.win{background:var(--water-dk);color:#fff;font-weight:700}
+
+/* ── ARTICLE ── */
+.article{padding:8px 0 40px}
+.sec-title{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-soft);
+  border-top:1px solid var(--rule);padding-top:14px;margin:52px 0 20px;
+}
+h2.ch-title{
+  font-family:'Noto Sans KR',sans-serif;font-weight:700;
+  font-size:clamp(22px,3.5vw,30px);color:var(--ink);margin-bottom:20px;line-height:1.3;
+}
+.article p{color:var(--ink-mid);margin-bottom:18px;font-size:15.5px;line-height:1.85}
+.article strong{color:var(--ink);font-weight:700}
+.inline-link{
+  color:var(--water-dk);font-weight:600;
+  border-bottom:1px solid rgba(45,82,72,.35);
+  transition:border-color .2s,color .2s;
+}
+.inline-link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ── COUNT WRAP ── */
+.count-wrap{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 36px}
+.count-item{
+  flex:1;min-width:120px;background:#faf7f2;border:1px solid var(--rule);
+  border-radius:12px;padding:18px 16px;text-align:center;
+}
+.count-num{font-family:'DM Serif Display',serif;font-size:36px;color:var(--water-dk);line-height:1;display:block}
+.count-num.accent{color:var(--accent)}
+.count-num.gold{color:var(--gold)}
+.count-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-soft);margin-top:6px;display:block}
+
+/* ── GEAR BOX ── */
+.gear-box{background:var(--ink);color:#e8e8e8;border-radius:14px;padding:28px 32px;margin:32px 0}
+.gear-box h3{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--water-lt);margin-bottom:18px}
+.gear-item{border-bottom:1px solid rgba(255,255,255,.08);padding:14px 0;display:flex;gap:16px;align-items:flex-start}
+.gear-item:last-child{border-bottom:none}
+.gl-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:4px;flex-shrink:0;margin-top:3px}
+.gl-float{background:#c0395d;color:#fff}
+.gl-mid{background:var(--water);color:#fff}
+.gear-info strong{color:#fff;font-size:14.5px;display:block;margin-bottom:4px}
+.gear-info span{font-size:13px;color:rgba(255,255,255,.62);line-height:1.6;display:block}
+.gear-link{display:inline-block;margin-top:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--water-lt);border-bottom:1px solid rgba(168,197,190,.35)}
+.gear-link:hover{color:#fff;border-color:#fff}
+
+/* ── PULLQUOTE ── */
+.pullquote{border-left:4px solid var(--water);padding:16px 24px;margin:32px 0;background:rgba(74,124,111,.06);border-radius:0 8px 8px 0}
+.pullquote p{font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:clamp(16px,2.2vw,19.5px);color:var(--water-dk);line-height:1.7;margin:0}
+
+/* ── SIDE NOTE ── */
+.side-note{
+  background:linear-gradient(135deg,#fff9e6 0%,#fff3cd 100%);
+  border:1px solid rgba(184,149,42,.35);border-radius:12px;
+  padding:24px 28px;margin:36px 0;
+}
+.side-note .disc-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+.side-note p{font-size:15px;color:#5a4500;line-height:1.8;margin-bottom:10px}
+.side-note p:last-child{margin-bottom:0}
+
+/* ── CLOSING ── */
+.closing{
+  background:var(--water-dk);color:rgba(255,255,255,.9);
+  padding:48px 40px;margin:40px 0 12px;border-radius:16px;
+  position:relative;overflow:hidden;
+}
+.closing::before{
+  content:'花';font-family:'Noto Sans KR',sans-serif;
+  font-size:210px;color:rgba(255,255,255,.045);
+  position:absolute;right:10px;top:-30px;line-height:1;pointer-events:none;
+}
+.closing>*{position:relative;z-index:1}
+.closing h3{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--water-lt);margin-bottom:16px}
+.closing p{font-size:15.5px;margin-bottom:14px;line-height:1.85;color:rgba(255,255,255,.88)}
+.closing p:last-child{margin-bottom:0;color:#fff;font-weight:600;font-size:17px}
+
+/* ── GALLERY ── */
+.gallery-section{padding:36px 0 64px}
+.gallery-section p.gal-kicker{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.gallery-section h2{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:24px;margin-bottom:24px;color:var(--ink)}
+.gallery-item{aspect-ratio:4/5;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.lb-trigger{cursor:zoom-in;position:relative;display:block;height:100%}
+.lb-trigger::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s;border-radius:inherit}
+.lb-trigger:hover::after{background:rgba(0,0,0,.16)}
+.lb-trigger:hover img{transform:scale(1.02)}
+.lb-trigger img{transition:transform .3s ease}
+
+/* ── LIGHTBOX ── */
+#lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,20,18,.92);backdrop-filter:blur(6px);align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:90vw}
+#lb-img{max-width:min(90vw,820px);max-height:82vh;object-fit:contain;border-radius:10px;box-shadow:0 24px 72px rgba(0,0,0,.7)}
+#lb-cap{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;color:rgba(255,255,255,.65)}
+#lb-close{position:absolute;top:-42px;right:0;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;opacity:.75;line-height:1}
+#lb-close:hover{opacity:1}
+.lb-arr{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:none;color:#fff;font-size:28px;cursor:pointer;padding:12px 18px;border-radius:8px;z-index:10000}
+.lb-arr:hover{background:rgba(255,255,255,.25)}
+#lb-prev{left:20px}
+#lb-next{right:20px}
+
+footer{background:var(--ink);color:rgba(255,255,255,.45);padding:40px 24px;text-align:center}
+.ft-nav{display:flex;justify-content:center;gap:24px;margin-bottom:14px;flex-wrap:wrap}
+.ft-nav a{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);transition:color .2s}
+.ft-nav a:hover{color:var(--water-lt)}
+footer p{font-size:12px}
+
+@media(max-width:600px){
+  .hero{padding-bottom:48px}
+  .hero h1,.hero-sub,.hero-meta,.hero-tag{padding-left:20px;padding-right:20px}
+  .summary{margin:28px 16px 40px}
+  .summary-head{margin:0 -24px}
+  .summary-grid{grid-template-columns:1fr;gap:16px}
+  .sg-full{grid-column:1}
+  .gear-box{padding:22px 20px}
+  .closing{padding:36px 24px}
+}
+@media(max-width:540px){.lb-arr{display:none}}
+</style>
+
+<style>
+/* ── 2026-11-29 한터지 시안 ── */
+/* 히어로: 해 뜬 직후의 잔잔한 아침 — 톤다운 없이 얕은 스크림만 */
+.hero{background-blend-mode:normal;background-color:#7f8a90;background-position:center 58%}
+.hero::before{background:
+  linear-gradient(180deg,rgba(10,16,18,.62) 0%,rgba(10,16,18,.40) 32%,rgba(10,16,18,.20) 52%,rgba(10,16,18,.34) 70%,rgba(10,16,18,.56) 86%,rgba(10,16,18,.72) 93%,rgba(232,226,216,.92) 98%,#e8e2d8 100%),
+  linear-gradient(90deg,rgba(10,16,18,.50) 0%,rgba(10,16,18,.16) 40%,rgba(10,16,18,.05) 66%,rgba(10,16,18,.38) 100%)}
+.hero-tag{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero h1{text-shadow:0 3px 22px rgba(0,0,0,.40)}
+.hero-sub{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero-meta{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.closing::before{content:'願'}
+/* 갤러리 타일: aspect-ratio 박스 안에서 사진이 남는 공간 없이 채워지게 */
+.gallery-item .lb-trigger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery-item .lb-trigger{position:relative;height:100%}
+.article p.rig-note{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.01em;color:var(--ink-soft);line-height:1.6;margin:-6px 0 20px;padding-left:12px;border-left:2px solid var(--rule)}
+.pattern-item.plain{background:#efe9df;color:var(--ink-mid);border:1px solid var(--rule)}
+.gl-next{background:var(--gold);color:#fff}
+.spec-table{border-top:1px solid var(--rule);margin:4px 0 40px}
+.spec-row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.spec-row dt{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);padding-top:4px}
+.spec-row dd{font-size:15px;color:var(--ink-mid);line-height:1.7}
+@media(max-width:600px){.spec-row{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){#sec-gallery > div{grid-template-columns:repeat(2,1fr)!important}}
+/* 오프닝 범퍼영상 (소리 켜기/끄기 · SKIP) */
+#introBumperOverlay{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center}
+#introBumperOverlay[hidden]{display:none}
+#introBumperOverlay video{width:100%;height:100%;object-fit:contain;background:#000}
+#introBumperSkip{position:absolute;right:24px;bottom:36px;padding:10px 22px;border-radius:26px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer}
+#introBumperSkip:active{background:rgba(255,255,255,.25)}
+#introBumperSound{position:absolute;left:24px;bottom:36px;padding:10px 18px;border-radius:26px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);color:#fff;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px)}
+#introBumperSound.is-muted{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.2)}
+#introBumperSound:active{background:rgba(255,255,255,.3)}
+</style>
+<script data-goatcounter="https://caddis-gr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="archive-page">
+<div id="introBumperOverlay" hidden><video id="introBumperVideo" playsinline preload="auto"></video><button id="introBumperSound" type="button">🔊 소리</button><button id="introBumperSkip" type="button">SKIP ▸</button></div>
+<div class="lab-archive-bar">
+  <a class="lab-archive-brand" href="../../index.html">CADDIS-GR LAB</a>
+  <nav aria-label="아카이브 탐색">
+    <a href="../../research/index.html">Research</a>
+    <a href="../../gear/index.html">Gear</a>
+    <a href="../../fly-patterns/index.html">Fly Patterns</a>
+    <a href="../../field-log/index.html" aria-current="page">Field Log</a>
+    <a href="../../library/index.html">Library</a>
+  </nav>
+</div>
+
+<header class="hero" id="sec-top">
+  <div class="hero-tag">
+    <img src="https://raw.githubusercontent.com/CADDIS-GR/fishing-log/main/data/prof.PNG" alt="낚시대장 프로필">
+    CADDIS-GR · Fly Fishing Log · 한터낚시터
+  </div>
+  <h1>숙원(宿願)</h1>
+  <div class="hero-sub">T&amp;T Paradigm 905-4 + SA Mastery DT5F 롱리더 완성, 그리고 19수의 기록</div>
+  <div class="hero-meta">📅 2026 · 11 · 29 (일) &nbsp;&nbsp; 📍 한터낚시터, 용인 &nbsp;&nbsp; 🎣 19수 &nbsp;&nbsp; 🌡️ 표층 수온 10℃ · 발 앞 수심 5m</div>
+  <svg class="hero-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 48 C360 0 1080 0 1440 48 L1440 48 L0 48Z" fill="#e8e2d8"/>
+  </svg>
+</header>
+
+<section class="summary">
+  <div class="summary-head">
+    <span>Field Telemetry · 2026.11.29</span>
+    <div class="summary-score">19 Fish</div>
+  </div>
+  <div class="summary-grid">
+    <div class="sg-item">
+      <label>Venue &amp; Depth</label>
+      <p>용인 한터낚시터 · 발 앞 수심 5미터 (수위가 조금 낮아진 듯)</p>
+    </div>
+    <div class="sg-item">
+      <label>Water &amp; Weather</label>
+      <p>표층 수온 10도 · 기온 -4℃ ~ 6℃ · 주말 눈·비 뒤 기온 뚝</p>
+    </div>
+    <div class="sg-item">
+      <label>Rig 01 · 표층권</label>
+      <p>T&amp;T Paradigm 905-4 (#5, 9ft) + SA MASTERY DT5F · 롱리더 마이크로 님핑</p>
+    </div>
+    <div class="sg-item">
+      <label>Rig 02 · 중하층권</label>
+      <p>Sage DS2 690-2 + Snowbee XS PLUS Buzzer 2 Sink Tip</p>
+    </div>
+    <div class="sg-item">
+      <label>Rig 03 · 바텀</label>
+      <p>SCOTT CENTRIC 690-4 + SA Sonar Titan 3D i/3/5 WF6S · 바닥 풀싱킹</p>
+    </div>
+    <div class="sg-item">
+      <label>Rig 04 · 새벽 · 인디케이터</label>
+      <p>Hardy Zenith Sintrix 590-4 + SA Amplitude Infinity WF5F</p>
+    </div>
+    <div class="sg-item sg-full">
+      <label>Next · 예고</label>
+      <p>Sage Arrow 790-4 · 7번 로드, 거의 20년만</p>
+    </div>
+    <div class="sg-item sg-full">
+      <label>Patterns</label>
+      <div class="pattern-flow">
+        <span class="pattern-item plain">미니 울리버거 (#16)</span>
+        <span class="pattern-item plain">Chironomid Pupa (흰색 · 레드)</span>
+        <span class="pattern-item plain">Blob</span>
+        <span class="pattern-item plain">존커테일 미니리치 (#14)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="article wrap">
+  <div class="count-wrap">
+    <div class="count-item"><span class="count-num">19</span><span class="count-label">Landed (수)</span></div>
+    <div class="count-item"><span class="count-num accent">5</span><span class="count-label">새벽 피딩</span></div>
+    <div class="count-item"><span class="count-num accent">7</span><span class="count-label">바닥 풀싱킹</span></div>
+    <div class="count-item"><span class="count-num gold">5m</span><span class="count-label">Front Depth</span></div>
+    <div class="count-item"><span class="count-num gold">10℃</span><span class="count-label">Surface Temp</span></div>
+  </div>
+
+  <p>19수. 뜨문뜨문, 그래도 나올 때 되면 나오는..</p>
+  <p>미니 울리버거(#16), Chironomid Pupa(흰색·레드), Blob, 존커테일 미니리치(#14).</p>
+
+  <div class="pullquote">
+    <p>“새벽 피딩타임에 좋은 반응. 아침엔 그럭저럭. 한낮엔 입질 뚝, 다시 오후 피딩에 좋은 반응”</p>
+  </div>
+
+  <p>전형적인 입질 패턴의 하루.</p>
+
+  <div style="overflow:hidden;border-radius:12px;margin:28px 0"><span class="lb-trigger" onclick="openLb(0)"><img data-k="n01" alt="아침의 한터낚시터 전경 · 관리동과 부교, 낙엽이 떠 있는 잔잔한 수면" style="aspect-ratio:16/9;height:auto"></span></div>
+
+  <div class="sec-title">Chapter 01 · Dawn Feeding</div>
+  <h2 class="ch-title">기대, 그리고 반응</h2>
+
+  <p>늘 낚시는 기대와 설레임을 품게 한다. 개장 후 거의 두 달 가까이 지나면서 그 기대는 더 커져간다.</p>
+
+  <div class="pullquote">
+    <p>새벽 야간케미를 달고 시작한 생각치 못한 반응에, 뭔가 오늘은...........?!!</p>
+  </div>
+
+  <p>“주말 눈,비뒤 기온 뚝!!!” <strong>구라청</strong>이 워낙 겁을 줘나서 걱정을 많이 했는데, 생각보다는 아주 괜찮은 날이었다. 기온은 -4도에서 6도, 표층 수온 10도, 발 앞 수심 5미터 — 수위가 조금 낮아진 듯했다.</p>
+  <p>새벽엔 5수를 몰아치고, 채비를 다 끊어 먹고.... 낚시 참 다이나믹하다.</p>
+
+  <div style="overflow:hidden;border-radius:12px;margin:28px 0"><span class="lb-trigger" onclick="openLb(1)"><img data-k="n02" alt="가이드에 얼어붙은 살얼음 · 아침 햇살에 녹아내리는 물방울 얼음" style="aspect-ratio:4/3;height:auto"></span></div>
+
+  <div class="sec-title">Chapter 02 · Water Column</div>
+  <h2 class="ch-title">송어가 어디 있을까요?</h2>
+
+  <p>그래서 갑자기 추워진 날씨 탓인지, 바닥으로 다 내려 앉은 듯 하다.</p>
+  <p>풀싱킹라인으로 바닥에서 <strong>7수</strong> 정도를 걸어 올렸으니.. 바닥에 있는 게 맞긴 맞는 것 같다.</p>
+  <p>그런데,.. 수면의 파문과 라이즈가 종종 보이는 걸로 보아 분명 떠 있는 녀석들도 있는 것 같은데... 바닥이 뜸할 때 한번씩 표층권을 공략하면 그때마다 한두 마리씩 송어가 올라온다..</p>
+
+  <div class="pullquote">
+    <p>송어는 어디에 있는 걸까?</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:28px 0">
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(3)"><img data-k="n04" alt="맑은 물속으로 반쯤 비치는 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(5)"><img data-k="n06" alt="푸른빛 등이 살아 있는 통통한 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:28px 0">
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(2)"><img data-k="n03" alt="보라색 계열 패턴을 문 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(4)"><img data-k="n05" alt="핑크색 패턴을 문 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+  </div>
+
+  <div class="sec-title">Chapter 03 · Pairing</div>
+  <h2 class="ch-title">리만의 가설을 풀었다지, 나는 나의 오래된 숙원을 풀었다네</h2>
+
+  <p>실력, 장비는 모두 좋아야하겠지만 무엇보다도 <strong>궁합(페어링)</strong>이 진짜 중요하지 싶다. 이번 낚시엔 그 페어링을 모두 다르게 해보았다. 이 로드에 저 라인, 저 로드에 이 라인...</p>
+  <p>안목이 높아지고, AI의 분석과 도움으로 좀 더 완벽한 페어링을 맞추는 게 가능해졌다.</p>
+
+  <p><strong>T&amp;T Paradigm 905-4 (#5, 9ft) + SA MASTERY DT5F</strong><br>
+  이 조합으로 롱리더를 완성시킬 수 있었다. 부드럽게 날아가서 완벽하게 턴오버시키는.. 그저 보는 것만으로도 환상적이다.</p>
+
+  <div class="pullquote">
+    <p>좋다.. 이게 된다고..</p>
+  </div>
+
+  <p>가늘고 긴 리더가 스물스물 잠기는 듯 하더니, 순간 쭉~ 빨려들어간다. 미디움 액션대가 모든 힘을 받아내며 터짐없이 끝까지 송어를 끌어올린다.</p>
+  <p>지난번 <a class="inline-link" href="2026-11-15-hanter.html">“핫토리 한조”</a>의 <a class="inline-link" href="../../gear/reviews/sa-pro-yamame-dt4f-pink-review.html">핑크 야마메 라인</a>에 이어 이건 뭐.. 거의 완성품이지 싶다.</p>
+
+  <div style="overflow:hidden;border-radius:12px;margin:28px 0"><span class="lb-trigger" onclick="openLb(10)"><img data-k="n11" alt="의자에 걸쳐 둔 T&amp;T Paradigm 905-4와 릴" style="aspect-ratio:4/3;height:auto"></span></div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:28px 0">
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(6)"><img data-k="n07" alt="형광 연두 비드와 검정 훅 · 윗입술 훅셋" style="aspect-ratio:3/4;height:auto"></span></div>
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(7)"><img data-k="n08" alt="하얀 소형 패턴을 문 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+  </div>
+
+  <div style="overflow:hidden;border-radius:12px;margin:32px auto;max-width:520px"><span class="lb-trigger" onclick="openLb(8)"><img data-k="n09" alt="형광 연두 비드와 검정 훅 · 덩치 좋은 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+
+  <div class="gear-box">
+    <h3>Active Rigs · 숙원 · 한터지 2026.11.29</h3>
+    <div class="gear-item">
+      <span class="gl-label gl-float">Rig 01 · 표층권</span>
+      <div class="gear-info">
+        <strong>T&amp;T Paradigm 905-4 (#5, 9ft) + SA MASTERY DT5F</strong>
+        <span>이 조합으로 롱리더를 완성. 부드럽게 날아가 완벽하게 턴오버시키고, 미디움 액션대가 모든 힘을 받아내며 터짐없이 끝까지 송어를 끌어올렸다. 오후 4시 피날레도 이 채비.</span>
+        <a class="gear-link" href="../../gear/reviews/Paradigm_Bouglé_Gold.html">Paradigm 리뷰 보기 ▸</a>
+      </div>
+    </div>
+    <div class="gear-item">
+      <span class="gl-label gl-mid">Rig 02 · 중하층권</span>
+      <div class="gear-info">
+        <strong>Sage DS2 690-2 + Snowbee XS PLUS Buzzer 2 Sink Tip</strong>
+        <span>20년도 더 넘은 구형 세이지 로드가 버저 2 싱크팁과 만나 다시 현역으로 등장. 중하층권 공략.</span>
+        <a class="gear-link" href="../../gear/reviews/snowbee-xs-plus-buzzer-2-preview.html">Buzzer 2 리뷰 보기 ▸</a>
+      </div>
+    </div>
+    <div class="gear-item">
+      <span class="gl-label gl-mid">Rig 03 · 바텀</span>
+      <div class="gear-info">
+        <strong>SCOTT CENTRIC 690-4 + SA Sonar Titan 3D i/3/5 WF6S</strong>
+        <span>풀싱킹라인으로 바닥에서 7수. 추워진 날씨에 바닥으로 내려앉은 송어를 걸어 올렸다.</span>
+        <a class="gear-link" href="../../gear/reviews/sa-sonar-titan-i3-5-review.html">Titan 3D i/3/5 리뷰 보기 ▸</a>
+        <a class="gear-link" href="../../research/archive/techniques/Full_Sinking_Line_Bottom_Retrieval.html">풀싱킹 바닥 리트리브 ▸</a>
+      </div>
+    </div>
+    <div class="gear-item">
+      <span class="gl-label gl-float">Rig 04 · 새벽 · 인디케이터</span>
+      <div class="gear-info">
+        <strong>Hardy Zenith Sintrix 590-4 + SA Amplitude Infinity WF5F</strong>
+        <span>새벽 및 일반적인 인디케이터 채비. 인피니티 5번 라인의 재등장.</span>
+      </div>
+    </div>
+    <div class="gear-item">
+      <span class="gl-label gl-next">Next</span>
+      <div class="gear-info">
+        <strong>Sage Arrow 790-4 (예고)</strong>
+        <span>큰맘 먹고 구매한 로드가 코앞에 와 있다. 7번 로드 역시 거의 20년만.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">Chapter 04 · The Other Half</div>
+  <h2 class="ch-title">낚시의 절반은 송어가, 나머지 절반은 채비가...</h2>
+
+  <p>20년도 더 넘은 나의 오래된 구형 세이지 로드(<strong>Sage DS2 690-2</strong>)가 다시 현역으로 등장하고, 맞추다 맞추다 결국 딱! 맞춘 패러다임과 DT라인의 조합. 인피니티 5번 라인의 재등장 등이 하루 종일 그 절반의 즐거움을 가져다 주었다.</p>
+
+  <div class="pullquote">
+    <p>왜.. 그거 있잖아.. “자꾸 던져보고 싶은”</p>
+  </div>
+
+  <p>오후 4시!! 마무리를 계획한 시간이 1시간 남았다. 예전 같으면 그래도 신뢰를 주는 싱킹채비를 손에 쥐었을 텐데... 이날은 단연 패러다임과 DT라인의 <a class="inline-link" href="../../research/archive/techniques/Micro_Nymphing_Guide.html">마이크로 님핑</a>이었다.</p>
+  <p>옆에선 연신 수심 5미터를 줬더니 입질이 바로 들어온다.....지만, 나는 그저 나의 낚시를 하고 싶었다.. 그리고 라인을 쭉~ 빨고 들어가는 입질에 또 한번의 화이팅!! 이게 이날 마지막 송어, <strong>피날레</strong>였다!!</p>
+
+  <div style="overflow:hidden;border-radius:12px;margin:28px 0"><span class="lb-trigger" onclick="openLb(9)"><img data-k="n10" alt="수면 위로 몸을 비틀며 올라온 송어와 물보라" style="aspect-ratio:3/4;height:auto"></span></div>
+
+  <div style="overflow:hidden;border-radius:12px;margin:28px 0"><span class="lb-trigger" onclick="openLb(11)"><img data-k="n12" alt="해 질 녘 노을이 비친 한터지 수면" style="aspect-ratio:3/2;height:auto"></span></div>
+
+  <div class="sec-title">Chapter 05 · Next</div>
+  <h2 class="ch-title">Sage Arrow 790-4</h2>
+
+  <p>혹한의 겨울엔 낚시를 잠시 접는다.</p>
+  <p>그래서 혹시?  한번정도 더 다녀올 수 있을까..  싶은데.</p>
+  <p>큰맘먹고 구매한 로드가 코앞에 와 있다.</p>
+  <p>이것 때문에라도 한번 더 다녀와야지 싶다.</p>
+  <p>7번로드 역시 거의 20년만이다.</p>
+  <p>장비가, 채비가 주면 또 하나의 즐거움...  그 하나가 또 기다리고 있다.</p>
+
+  <div class="sec-title">Field Summary · 요약하자면</div>
+  <h2 class="ch-title">조과 · 기상 · 수심/수온 · 패턴</h2>
+
+  <dl class="spec-table">
+    <div class="spec-row"><dt>조과</dt><dd>19수 (뜨문뜨문, 그래도 나올 때 되면 나오는..) — 새벽 피딩 5수 · 바닥 풀싱킹 7수</dd></div>
+    <div class="spec-row"><dt>기온</dt><dd>-4℃ ~ 6℃ · “주말 눈,비뒤 기온 뚝”</dd></div>
+    <div class="spec-row"><dt>수심 / 수온</dt><dd>발 앞 수심 5미터 (수위가 조금 낮아진 듯) / 표층 수온 10도</dd></div>
+    <div class="spec-row"><dt>패턴</dt><dd>미니 울리버거(#16) · Chironomid Pupa(흰색·레드) · Blob · 존커테일 미니리치(#14)</dd></div>
+    <div class="spec-row"><dt>채비</dt><dd>1. 표층권: T&amp;T Paradigm 905-4 (#5, 9ft) + SA MASTERY DT5F<br>2. 중하층권: Sage DS2 690-2 + Snowbee XS PLUS Buzzer 2 Sink Tip<br>3. 바텀: SCOTT CENTRIC 690-4 + SA Sonar Titan 3D i/3/5 WF6S<br>4. 새벽·인디케이터: Hardy Zenith Sintrix 590-4 + SA Amplitude Infinity WF5F</dd></div>
+    <div class="spec-row"><dt>입질 패턴</dt><dd>새벽 피딩 좋은 반응 → 아침 그럭저럭 → 한낮 뚝 → 오후 피딩 회복</dd></div>
+    <div class="spec-row"><dt>다음</dt><dd>Sage Arrow 790-4 도착 대기 (7번 로드, 거의 20년만)</dd></div>
+  </dl>
+
+  <div class="closing">
+    <h3>Field Verdict · 2026.11.29</h3>
+    <p>19수, 뜨문뜨문. 그래도 나올 때 되면 나오는 하루 — 새벽 5수를 몰아치고, 채비를 다 끊어 먹고, 오후 4시에 피날레로 닫았다.</p>
+    <p>이게 이날 마지막 송어, 피날레였다!!</p>
+  </div>
+</main>
+
+<section class="gallery-section wrap" id="sec-gallery">
+  <p class="gal-kicker">Field Gallery · 2026.11.29</p>
+  <h2>현장 갤러리</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(0)"><img data-k="n01" alt="한터지 아침 전경"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(1)"><img data-k="n02" alt="가이드에 얼어붙은 살얼음"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(2)"><img data-k="n03" alt="보라색 패턴을 문 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(3)"><img data-k="n04" alt="맑은 물속 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(4)"><img data-k="n05" alt="핑크 패턴을 문 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(5)"><img data-k="n06" alt="푸른빛 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(6)"><img data-k="n07" alt="형광 연두 비드 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(7)"><img data-k="n08" alt="하얀 소형 패턴 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(8)"><img data-k="n09" alt="덩치 좋은 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(9)"><img data-k="n10" alt="수면으로 올라온 송어"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(10)"><img data-k="n11" alt="T&amp;T Paradigm 905-4와 릴"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(11)"><img data-k="n12" alt="한터지 노을"></span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-nav">
+    <a href="../../index.html">CADDIS-GR Home</a>
+    <a href="../../field-log/index.html">Field Log</a>
+    <a href="../../gear/index.html">Gear</a>
+    <a href="../../research/index.html">Research</a>
+  </div>
+  <p>© 2026 CADDIS-GR · 낚시대장</p>
+</footer>
+
+<div id="lb">
+  <div id="lb-inner">
+    <button id="lb-close" onclick="closeLb()">✕</button>
+    <img id="lb-img" src="" alt="" style="height:auto">
+    <span id="lb-cap"></span>
+  </div>
+  <button class="lb-arr" id="lb-prev" onclick="moveLb(-1)">‹</button>
+  <button class="lb-arr" id="lb-next" onclick="moveLb(1)">›</button>
+</div>
+
+<script>
+const IMGS={
+  n01:'../../assets/images/field-log-2026-11-29/n01-hanter-morning-panorama.jpg',
+  n02:'../../assets/images/field-log-2026-11-29/n02-guide-frost-ice.jpg',
+  n03:'../../assets/images/field-log-2026-11-29/n03-trout-purple-fly.jpg',
+  n04:'../../assets/images/field-log-2026-11-29/n04-trout-clear-water.jpg',
+  n05:'../../assets/images/field-log-2026-11-29/n05-trout-pink-fly.jpg',
+  n06:'../../assets/images/field-log-2026-11-29/n06-trout-blue-back.jpg',
+  n07:'../../assets/images/field-log-2026-11-29/n07-trout-chartreuse-bead.jpg',
+  n08:'../../assets/images/field-log-2026-11-29/n08-trout-white-fly.jpg',
+  n09:'../../assets/images/field-log-2026-11-29/n09-trout-big-chartreuse-bead.jpg',
+  n10:'../../assets/images/field-log-2026-11-29/n10-trout-surface-splash.jpg',
+  n11:'../../assets/images/field-log-2026-11-29/n11-tt-paradigm-rod-reel.jpg',
+  n12:'../../assets/images/field-log-2026-11-29/n12-hanter-sunset.jpg'
+};
+const LB_ITEMS=[
+  {k:'n01',cap:'2026.11.29 · 한터낚시터 · 아침 전경, 낙엽이 떠 있는 잔잔한 수면'},
+  {k:'n02',cap:'2026.11.29 · 가이드에 얼어붙은 살얼음'},
+  {k:'n03',cap:'2026.11.29 · 보라색 계열 패턴을 문 송어'},
+  {k:'n04',cap:'2026.11.29 · 맑은 물속으로 반쯤 비치는 송어'},
+  {k:'n05',cap:'2026.11.29 · 핑크색 패턴을 문 송어'},
+  {k:'n06',cap:'2026.11.29 · 푸른빛 등이 살아 있는 송어'},
+  {k:'n07',cap:'2026.11.29 · 형광 연두 비드 + 검정 훅, 윗입술 훅셋'},
+  {k:'n08',cap:'2026.11.29 · 하얀 소형 패턴을 문 송어'},
+  {k:'n09',cap:'2026.11.29 · 덩치 좋은 송어'},
+  {k:'n10',cap:'2026.11.29 · 수면으로 몸을 비틀며 올라온 송어'},
+  {k:'n11',cap:'2026.11.29 · T&T Paradigm 905-4 + 릴'},
+  {k:'n12',cap:'2026.11.29 · 해 질 녘, 노을이 비친 한터지'}
+];
+document.querySelectorAll('img[data-k]').forEach(i=>{i.src=IMGS[i.dataset.k]});
+document.querySelector('.hero').style.backgroundImage='url('+IMGS.n01+')';
+let lbIdx=0;
+function showLb(){document.getElementById('lb-img').src=IMGS[LB_ITEMS[lbIdx].k];document.getElementById('lb-cap').textContent=LB_ITEMS[lbIdx].cap}
+function openLb(i){lbIdx=i;showLb();document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden'}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow=''}
+function moveLb(d){lbIdx=(lbIdx+d+LB_ITEMS.length)%LB_ITEMS.length;showLb()}
+document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')moveLb(-1);if(e.key==='ArrowRight')moveLb(1)});
+document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb()});
+// Opening bumper video (plays on open; ?bumper=0 turns it off; skipped on back/forward)
+(function(){
+  const INTRO_SRC='../../assets/images/field-log-2026-11-29/hanter-intro-bumper.mp4';
+  const ov=document.getElementById('introBumperOverlay'),v=document.getElementById('introBumperVideo'),snd=document.getElementById('introBumperSound');
+  let bf=false;try{const n=performance.getEntriesByType('navigation')[0];bf=!!n&&n.type==='back_forward'}catch(e){}
+  if(new URLSearchParams(location.search).get('bumper')==='0'||bf)return;
+  function syncSoundBtn(){
+    if(v.muted){snd.textContent='🔇 소리 켜기';snd.classList.add('is-muted')}
+    else{snd.textContent='🔊 소리 끄기';snd.classList.remove('is-muted')}
+  }
+  function done(){ov.hidden=true;document.body.style.overflow='';try{v.pause()}catch(e){}}
+  v.src=INTRO_SRC;ov.hidden=false;document.body.style.overflow='hidden';
+  v.addEventListener('ended',done);v.addEventListener('error',done);
+  document.getElementById('introBumperSkip').addEventListener('click',done);
+  snd.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;syncSoundBtn();if(v.paused){const r=v.play();if(r&&r.catch)r.catch(()=>{})}});
+  ov.addEventListener('click',e=>{if(e.target===v||e.target===ov){if(v.muted){v.muted=false;syncSoundBtn()}if(v.paused){const r=v.play();if(r&&r.catch)r.catch(()=>{})}}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)done()});
+  v.muted=false;syncSoundBtn();
+  const p=v.play();
+  if(p&&p.catch){p.catch(()=>{v.muted=true;syncSoundBtn();const p2=v.play();if(p2&&p2.catch)p2.catch(()=>{})})}
+})();
+</script>
+</body>
+</html>

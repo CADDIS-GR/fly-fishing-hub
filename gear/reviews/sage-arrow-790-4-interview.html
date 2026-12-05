@@ -558,8 +558,48 @@
           </div>
 
           <!-- Responsive SVG Taper Visualization -->
-          <div class="w-full overflow-x-auto pb-2">
-            <svg viewBox="0 0 800 130" class="w-full min-w-[540px] h-auto" role="img" aria-label="RIO Elite Gold XP WF7F Taper Diagram">
+          <div class="w-full">
+            <!-- Mobile (<640px): 100ft taper fits the screen width with stacked labels -->
+            <svg viewBox="0 0 340 140" class="block sm:hidden w-full h-auto" role="img" aria-label="RIO Elite Gold XP WF7F Taper Diagram">
+              <!-- Guide line -->
+              <line x1="6" y1="74" x2="332" y2="74" stroke="currentColor" class="text-gray-300 dark:text-slateborder" stroke-dasharray="4 4" stroke-width="1" />
+
+              <!-- Running Line (Gray - 56ft) -->
+              <rect x="6" y="70" width="177" height="8" rx="4" fill="#9aa5b1" />
+              <!-- Back Taper (Electric Green) -->
+              <polygon points="183,70 238,58 238,90 183,78" fill="#a4e639" />
+              <!-- Body (Moss) -->
+              <rect x="238" y="58" width="70" height="32" fill="#6b7d47" />
+              <!-- Front Taper (Moss) -->
+              <polygon points="308,58 322,70 322,78 308,90" fill="#6b7d47" />
+              <!-- Welded Loop -->
+              <circle cx="327" cy="74" r="4.5" fill="none" stroke="#6b7d47" stroke-width="2.5" />
+
+              <!-- Head Bracket (44ft) -->
+              <line x1="183" y1="102" x2="322" y2="102" stroke="#f05a28" stroke-width="1.5" />
+              <line x1="183" y1="97" x2="183" y2="107" stroke="#f05a28" stroke-width="1.5" />
+              <line x1="322" y1="97" x2="322" y2="107" stroke="#f05a28" stroke-width="1.5" />
+              <text x="252" y="119" text-anchor="middle" fill="#f05a28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                HEAD LENGTH: 44ft
+              </text>
+              <text x="252" y="133" text-anchor="middle" fill="#f05a28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                (13.4m) · 272gr
+              </text>
+
+              <!-- Section Labels (2-line stack, right column) -->
+              <text x="6" y="16" fill="currentColor" class="text-gray-500 dark:text-mutedslate" font-family="JetBrains Mono, monospace" font-size="11">
+                RUNNING LINE · GRAY (56ft)
+              </text>
+              <text x="334" y="32" text-anchor="end" fill="#a4e639" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                REAR TAPER · ELECTRIC GREEN
+              </text>
+              <text x="334" y="48" text-anchor="end" fill="#8fa365" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                BODY &amp; FRONT · MOSS
+              </text>
+            </svg>
+
+            <!-- Desktop (>=640px) -->
+            <svg viewBox="0 0 800 130" class="hidden sm:block w-full h-auto" role="img" aria-label="RIO Elite Gold XP WF7F Taper Diagram">
               <!-- Guide lines -->
               <line x1="20" y1="60" x2="780" y2="60" stroke="currentColor" class="text-gray-300 dark:text-slateborder" stroke-dasharray="4 4" stroke-width="1" />
 

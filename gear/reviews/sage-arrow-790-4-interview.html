@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CADDIS-GR LAB | 30년 만에 다시 쥔 7번 로드: Sage ARROW 790-4 &amp; RIO Gold XP WF7F</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Pretendard (Korean) + Space Grotesk (Editorial Display) + JetBrains Mono (Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0f1317',
+            slatecard: '#161b21',
+            slateborder: '#252d36',
+            silvertext: '#e6ebf0',
+            mutedslate: '#8e9aa8',
+            backing: '#f05a28',
+            moss: '#6b7d47',
+            electric: '#a4e639',
+            linegray: '#b9c2cc',
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '"Noto Sans KR"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Pretendard Variable"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1317;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a333e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f05a28;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle grid pattern for photo placeholders */
+    .wireframe-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html:not(.dark) .wireframe-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 19, 23, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 19, 23, 0.05) 1px, transparent 1px);
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+<script data-goatcounter="https://caddis-gr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body class="bg-[#f4f6f8] text-[#1a2027] dark:bg-slatebg dark:text-silvertext font-sans antialiased selection:bg-backing/30 selection:text-white transition-colors duration-300">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] z-50 bg-transparent no-print">
+    <div id="reading-progress" class="h-full bg-backing w-0 transition-[width] duration-75 ease-out shadow-[0_0_10px_rgba(240,90,40,0.7)]"></div>
+  </div>
+
+  <!-- Sticky Minimalist Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#f4f6f8]/85 dark:bg-slatebg/85 border-b border-gray-200 dark:border-slateborder transition-colors duration-300 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-2 h-2 rounded-full bg-backing group-hover:scale-125 transition-transform"></span>
+        <span class="font-display font-bold tracking-[0.14em] text-sm sm:text-base text-gray-900 dark:text-silvertext">
+          CADDIS-GR <span class="text-backing">LAB</span>
+        </span>
+      </a>
+
+      <!-- Section Jump Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-gray-500 dark:text-mutedslate">
+        <a href="#overview" class="hover:text-backing transition-colors">Overview</a>
+        <a href="#sec-01" class="hover:text-backing transition-colors">01. 첫인상</a>
+        <a href="#sec-02" class="hover:text-backing transition-colors">02. 밸런스</a>
+        <a href="#sec-03" class="hover:text-backing transition-colors">03. 라인의 반전</a>
+        <a href="#sec-04" class="hover:text-backing transition-colors">04. 실전 구상</a>
+        <a href="#part-2" class="hover:text-backing transition-colors font-mono">Part 2</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="테마 전환"
+          class="p-2 rounded-lg border border-gray-200 dark:border-slateborder bg-white/70 dark:bg-slatecard hover:border-backing/60 text-gray-700 dark:text-silvertext transition-colors text-xs flex items-center gap-1.5">
+          <svg id="icon-sun" class="w-3.5 h-3.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-3.5 h-3.5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="hidden sm:inline font-mono text-[11px]" id="theme-label">DARK</span>
+        </button>
+
+        <button id="print-btn" type="button" aria-label="인쇄 또는 PDF 저장"
+          class="p-2 rounded-lg border border-gray-200 dark:border-slateborder bg-white/70 dark:bg-slatecard hover:border-backing/60 text-gray-700 dark:text-silvertext transition-colors text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hidden sm:inline font-mono text-[11px]">PRINT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Jump Bar -->
+    <div class="md:hidden border-t border-gray-200/70 dark:border-slateborder/70 overflow-x-auto">
+      <div class="flex items-center gap-4 px-4 py-2 text-xs font-medium text-gray-500 dark:text-mutedslate whitespace-nowrap">
+        <a href="#overview" class="hover:text-backing">Overview</a>
+        <a href="#sec-01" class="hover:text-backing">01. 첫인상</a>
+        <a href="#sec-02" class="hover:text-backing">02. 밸런스</a>
+        <a href="#sec-03" class="hover:text-backing">03. 라인의 반전</a>
+        <a href="#sec-04" class="hover:text-backing">04. 실전 구상</a>
+        <a href="#part-2" class="hover:text-backing font-mono">Part 2</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Article Container -->
+  <main id="top" class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-20">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="reveal visible">
+      <!-- Category Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-backing/10 border border-backing/30 text-backing font-mono text-xs tracking-wider uppercase mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-backing"></span>
+        CADDIS-GR LAB · GEAR INTERVIEW
+      </div>
+
+      <!-- Main Title & Subtitle -->
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.18] text-gray-900 dark:text-white mb-3">
+        30년 만에 다시 쥔 7번 로드
+      </h1>
+      <p class="font-display text-lg sm:text-2xl font-medium text-gray-600 dark:text-mutedslate mb-7">
+        Sage ARROW 790-4 &amp; RIO Elite Gold XP WF7F 개봉 대담
+      </p>
+
+      <!-- Editorial Pull Quote -->
+      <div class="relative pl-5 sm:pl-6 border-l-4 border-backing py-1 mb-7">
+        <p class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-silvertext mb-2">
+          “짱짱한데 가볍고, 뻣뻣한데 부드럽다.”
+        </p>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-mutedslate leading-relaxed">
+          투박했던 30년 전 첫 7번 로드의 기억을 지우고, 6번 이그니터에 버금가는 세련됨으로 돌아온 심해·전천후 7번 셋업 개봉기
+        </p>
+      </div>
+
+      <!-- Meta Bar -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5 px-4 rounded-xl bg-white dark:bg-slatecard border border-gray-200 dark:border-slateborder font-mono text-[11px] sm:text-xs text-gray-500 dark:text-mutedslate mb-9">
+        <span><strong class="text-gray-800 dark:text-silvertext">DATE:</strong> 2026. 12. 05</span>
+        <span class="hidden sm:inline text-gray-300 dark:text-slateborder">|</span>
+        <span><strong class="text-gray-800 dark:text-silvertext">INTERVIEWEE:</strong> 낚시대장</span>
+        <span class="hidden sm:inline text-gray-300 dark:text-slateborder">|</span>
+        <span><strong class="text-gray-800 dark:text-silvertext">EDITOR:</strong> CADDIS-GR LAB</span>
+        <span class="hidden sm:inline text-gray-300 dark:text-slateborder">|</span>
+        <span><strong class="text-gray-800 dark:text-silvertext">FIELD:</strong> STILLWATER / RESERVOIR</span>
+      </div>
+
+      <!-- Hero Image Slot (16:9) -->
+      <figure class="mb-14">
+        <div class="photo-slot group relative aspect-video w-full rounded-2xl overflow-hidden border border-gray-200 dark:border-slateborder bg-gray-100 dark:bg-slatecard wireframe-grid cursor-pointer transition-all hover:border-backing/60"
+             data-src="../../assets/images/sage-arrow-790/hero-arrow-790.jpg"
+             data-label="HERO · 16:9 STUDIO CUT">
+          <img src="../../assets/images/sage-arrow-790/hero-arrow-790.jpg" alt="Sage ARROW 790-4 & Sage 2050 Hero"
+               class="slot-img hidden w-full h-full object-cover" />
+          <div class="slot-placeholder absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-backing/10 border border-backing/30 flex items-center justify-center text-backing mb-3 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-widest text-backing mb-1">HERO · 16:9 STUDIO CUT</span>
+            <span class="font-mono text-xs text-gray-500 dark:text-mutedslate bg-white/80 dark:bg-slatebg/80 px-2.5 py-1 rounded-md border border-gray-200 dark:border-slateborder">
+              images/hero-arrow-790.jpg
+            </span>
+            <span class="text-[11px] text-gray-400 dark:text-mutedslate/70 mt-2.5">클릭하여 로컬 사진 미리보기</span>
+          </div>
+          <button type="button" class="slot-reset hidden absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/70 hover:bg-backing text-white font-mono text-[11px] transition-colors no-print">
+            RESET
+          </button>
+          <input type="file" accept="image/*" class="slot-input hidden" />
+        </div>
+        <figcaption class="mt-3 text-xs sm:text-sm text-gray-500 dark:text-mutedslate leading-relaxed flex items-start gap-2">
+          <span class="text-backing font-mono shrink-0">FIG 00.</span>
+          <span>건메탈 릴시트와 실버 스풀 사이로 쨍하게 비쳐 나오는 오렌지 배킹. 한터지 5m 바닥권을 정밀 타격할 새로운 7번 편대의 출격 준비.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ==================== SETUP SPEC OVERVIEW ==================== -->
+    <section id="overview" class="mb-16 scroll-mt-24 reveal">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-backing uppercase">Setup Architecture</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-0.5">SETUP SPEC OVERVIEW</h2>
+        </div>
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white dark:bg-slatecard border border-gray-200 dark:border-slateborder text-gray-500 dark:text-mutedslate">
+          7WT · DUAL-ROLE
+        </span>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden sm:block overflow-hidden rounded-2xl border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gray-200 dark:border-slateborder bg-gray-50 dark:bg-[#12161b] font-mono text-[11px] uppercase tracking-wider text-gray-500 dark:text-mutedslate">
+              <th class="py-3.5 px-5 w-32">구분</th>
+              <th class="py-3.5 px-5 w-52">모델명</th>
+              <th class="py-3.5 px-5">핵심 스펙 및 특징</th>
+              <th class="py-3.5 px-5">운용 포지션</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-slateborder text-sm">
+            <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition-colors">
+              <td class="py-4 px-5 font-mono text-xs text-backing font-semibold">Rod</td>
+              <td class="py-4 px-5 font-bold text-gray-900 dark:text-white">Sage ARROW 790-4</td>
+              <td class="py-4 px-5 text-gray-600 dark:text-mutedslate">7wt / 9'0" / 4pc / Fast Action / KonneticHD 블랭크</td>
+              <td class="py-4 px-5 text-gray-700 dark:text-silvertext">5m 심해 싱킹 &amp; 강풍·전천후 메인</td>
+            </tr>
+            <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition-colors">
+              <td class="py-4 px-5 font-mono text-xs text-backing font-semibold">Reel</td>
+              <td class="py-4 px-5 font-bold text-gray-900 dark:text-white">Sage 2050</td>
+              <td class="py-4 px-5 text-gray-600 dark:text-mutedslate">실버 라지아버 스풀 / 블랙 프레임 / 오렌지 배킹</td>
+              <td class="py-4 px-5 text-gray-700 dark:text-silvertext">7번 전용 밸런스 파트너</td>
+            </tr>
+            <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition-colors">
+              <td class="py-4 px-5 font-mono text-xs text-backing font-semibold">Floating Line</td>
+              <td class="py-4 px-5 font-bold text-gray-900 dark:text-white">RIO Elite Gold XP WF7F</td>
+              <td class="py-4 px-5 text-gray-600 dark:text-mutedslate">44ft 헤드(272gr) / 30ft 198gr / 1/2 사이즈 헤비 / ConnectCore Plus</td>
+              <td class="py-4 px-5 text-gray-700 dark:text-silvertext">내년 봄 원로드 전천후 &amp; 장거리 인디케이터</td>
+            </tr>
+            <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition-colors">
+              <td class="py-4 px-5 font-mono text-xs text-backing font-semibold">Sinking Line</td>
+              <td class="py-4 px-5 font-bold text-gray-900 dark:text-white">SA Sonar Titan 3D I/2/3</td>
+              <td class="py-4 px-5 text-gray-600 dark:text-mutedslate">
+                3중 밀도 풀싱킹 <span class="inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded bg-backing/15 text-backing">입고 대기</span>
+              </td>
+              <td class="py-4 px-5 text-gray-700 dark:text-silvertext">올겨울 한터지 5m 바닥권 정밀 타격</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Spec Cards -->
+      <div class="grid grid-cols-1 gap-3 sm:hidden">
+        <div class="p-4 rounded-xl border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[11px] text-backing font-semibold uppercase">Rod</span>
+            <span class="font-mono text-[10px] text-gray-400 dark:text-mutedslate">KonneticHD</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 dark:text-white mb-1.5">Sage ARROW 790-4</h3>
+          <p class="text-xs text-gray-600 dark:text-mutedslate mb-2">7wt / 9'0" / 4pc / Fast Action / KonneticHD 블랭크</p>
+          <p class="text-xs text-gray-800 dark:text-silvertext pt-2 border-t border-gray-100 dark:border-slateborder/70">
+            <span class="text-backing font-medium">포지션:</span> 5m 심해 싱킹 &amp; 강풍·전천후 메인
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[11px] text-backing font-semibold uppercase">Reel</span>
+            <span class="font-mono text-[10px] text-gray-400 dark:text-mutedslate">Large Arbor</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 dark:text-white mb-1.5">Sage 2050</h3>
+          <p class="text-xs text-gray-600 dark:text-mutedslate mb-2">실버 라지아버 스풀 / 블랙 프레임 / 오렌지 배킹</p>
+          <p class="text-xs text-gray-800 dark:text-silvertext pt-2 border-t border-gray-100 dark:border-slateborder/70">
+            <span class="text-backing font-medium">포지션:</span> 7번 전용 밸런스 파트너
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[11px] text-backing font-semibold uppercase">Floating Line</span>
+            <span class="font-mono text-[10px] text-gray-400 dark:text-mutedslate">1/2 Size Heavy</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 dark:text-white mb-1.5">RIO Elite Gold XP WF7F</h3>
+          <p class="text-xs text-gray-600 dark:text-mutedslate mb-2">44ft 헤드(272gr) / 30ft 198gr / 1/2 사이즈 헤비 / ConnectCore Plus</p>
+          <p class="text-xs text-gray-800 dark:text-silvertext pt-2 border-t border-gray-100 dark:border-slateborder/70">
+            <span class="text-backing font-medium">포지션:</span> 내년 봄 원로드 전천후 &amp; 장거리 인디케이터
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[11px] text-backing font-semibold uppercase">Sinking Line</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-backing/15 text-backing">입고 대기</span>
+          </div>
+          <h3 class="font-bold text-base text-gray-900 dark:text-white mb-1.5">SA Sonar Titan 3D I/2/3</h3>
+          <p class="text-xs text-gray-600 dark:text-mutedslate mb-2">3중 밀도 풀싱킹 (입고 대기)</p>
+          <p class="text-xs text-gray-800 dark:text-silvertext pt-2 border-t border-gray-100 dark:border-slateborder/70">
+            <span class="text-backing font-medium">포지션:</span> 올겨울 한터지 5m 바닥권 정밀 타격
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERVIEW BODY ==================== -->
+    <article class="space-y-16">
+
+      <!-- SECTION 01 -->
+      <section id="sec-01" class="scroll-mt-24 reveal">
+        <div class="flex items-baseline gap-3 mb-7 pb-3 border-b border-gray-200 dark:border-slateborder">
+          <span class="font-display text-2xl sm:text-3xl font-bold text-backing">01</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+            30년 만의 7번 로드, 그리고 모순된 극찬
+          </h2>
+        </div>
+
+        <div class="space-y-6 text-[15px] sm:text-base leading-[1.82]">
+          <!-- Q -->
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              토요일 아침, 잘 내린 드립 커피 한 잔과 함께 드디어 7번 심해 타격조의 핵심 장비들이 테이블 위에 올랐습니다. <strong class="text-gray-900 dark:text-silvertext">Sage ARROW 790-4</strong>를 튜브에서 꺼내 처음 흔들어 보시고 아주 흥미로운 첫인상을 남기셨죠.
+            </p>
+          </div>
+
+          <!-- A -->
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              말하면서도 혼자 웃었어요. <strong class="text-backing font-semibold">“짱짱한데 가볍고, 뻣뻣한데 부드럽다.”</strong> 완전 앞뒤가 안 맞는 소리잖아요. 그런데 막상 손에 쥐고 흔들어 보면 그 모순된 느낌 두 가지가 동시에 들어옵니다.
+            </p>
+          </div>
+
+          <!-- Q -->
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              하이엔드 패스트 액션 로드에 붙일 수 있는 가장 정확한 찬사입니다. KonneticHD 블랭크가 불필요한 무게를 덜어내면서도 밀도를 높인 덕분에, 스윙 웨이트는 5~6번처럼 가볍게 느껴지고 스톱 순간 잔진동 없이 깔끔하게 서는 복원력이 손끝에는 '부드러움'으로 읽히는 거죠. 사실 대장님께는 7번 로드와 얽힌 아주 오래된 사연이 있다고 들었습니다.
+            </p>
+          </div>
+
+          <!-- A -->
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              얼추 30년 전쯤이네요. 원래 배스 루어낚시를 먼저 하다가 플라이 낚시에 입문했거든요. 겨울엔 포천 트라웃밸리 같은 송어장을 다니고, 여름엔 배스를 잡으러 다녔습니다. 배스 낚시용으로 큰맘 먹고 첫 7번 로드를 들였는데, 기억으로는 강화였던 것 같아요. 발앞 수초에 걸린 플라이를 꺼내려다 그 자리에서 바로 부러뜨렸죠. ㅠㅠ
+            </p>
+          </div>
+
+          <!-- Q -->
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              그 시절 7번 로드와 오늘의 애로우 790-4는 체감 차이가 상당할 것 같습니다.
+            </p>
+          </div>
+
+          <!-- A -->
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              그때 7번은 정말 말 그대로 엄청 투박했어요. 묵직하고 둔탁한 감각이었죠. 그런데 오늘 애로우를 쥐어보니, 그 7번대와 이 7번대는 아예 다른 차원의 로드입니다. 감히 <strong class="text-gray-900 dark:text-white underline decoration-backing/70 underline-offset-4">6번 이그니터에 버금가는 구성이라고 자부</strong>해도 될 만큼 완성도가 뛰어나네요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2-Column Photo Grid -->
+        <figure class="mt-9">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="photo-slot group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 dark:border-slateborder bg-gray-100 dark:bg-slatecard wireframe-grid cursor-pointer transition-all hover:border-backing/60"
+                 data-src="../../assets/images/sage-arrow-790/arrow-blank-detail.jpg">
+              <img src="../../assets/images/sage-arrow-790/arrow-blank-detail.jpg" alt="Sage ARROW 790-4 Blank Detail" class="slot-img hidden w-full h-full object-cover" />
+              <div class="slot-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-backing mb-1">PHOTO 01 · BLANK</span>
+                <span class="font-mono text-[11px] text-gray-500 dark:text-mutedslate bg-white/80 dark:bg-slatebg/80 px-2 py-0.5 rounded border border-gray-200 dark:border-slateborder">images/arrow-blank-detail.jpg</span>
+                <span class="text-[11px] text-gray-400 dark:text-mutedslate/70 mt-2">클릭하여 로컬 사진 미리보기</span>
+              </div>
+              <button type="button" class="slot-reset hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 hover:bg-backing text-white font-mono text-[10px] no-print">RESET</button>
+              <input type="file" accept="image/*" class="slot-input hidden" />
+            </div>
+
+            <div class="photo-slot group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 dark:border-slateborder bg-gray-100 dark:bg-slatecard wireframe-grid cursor-pointer transition-all hover:border-backing/60"
+                 data-src="../../assets/images/sage-arrow-790/arrow-reel-seat.jpg">
+              <img src="../../assets/images/sage-arrow-790/arrow-reel-seat.jpg" alt="Sage ARROW 790-4 Reel Seat & Fighting Butt" class="slot-img hidden w-full h-full object-cover" />
+              <div class="slot-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-backing mb-1">PHOTO 02 · REEL SEAT</span>
+                <span class="font-mono text-[11px] text-gray-500 dark:text-mutedslate bg-white/80 dark:bg-slatebg/80 px-2 py-0.5 rounded border border-gray-200 dark:border-slateborder">images/arrow-reel-seat.jpg</span>
+                <span class="text-[11px] text-gray-400 dark:text-mutedslate/70 mt-2">클릭하여 로컬 사진 미리보기</span>
+              </div>
+              <button type="button" class="slot-reset hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 hover:bg-backing text-white font-mono text-[10px] no-print">RESET</button>
+              <input type="file" accept="image/*" class="slot-input hidden" />
+            </div>
+          </div>
+          <figcaption class="mt-3 text-xs sm:text-sm text-gray-500 dark:text-mutedslate leading-relaxed flex items-start gap-2">
+            <span class="text-backing font-mono shrink-0">FIG 01-02.</span>
+            <span>은은한 올리브 브론즈 톤의 KonneticHD 블랭크와 촘촘한 널링 가공이 돋보이는 더블 락킹 링. 튜브 엔드캡의 'HANDCRAFTED IN THE USA' 각인이 신뢰감을 더한다.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 02 -->
+      <section id="sec-02" class="scroll-mt-24 reveal">
+        <div class="flex items-baseline gap-3 mb-7 pb-3 border-b border-gray-200 dark:border-slateborder">
+          <span class="font-display text-2xl sm:text-3xl font-bold text-backing">02</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+            빈 스풀에서 이미 증명된 황금 밸런스
+          </h2>
+        </div>
+
+        <div class="space-y-6 text-[15px] sm:text-base leading-[1.82]">
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              <strong class="text-gray-900 dark:text-silvertext">Sage 2050</strong> 릴에 오렌지 배킹까지 미리 감아두고 로드에 올려보셨는데, 밸런스 포인트가 기가 막힌 지점에 떨어졌습니다.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              마치 맞춤 제작한 것처럼 코르크 그립 맨 앞단에 딱 수평이 잡히더라고요. 물론 여기에 플라이 라인을 감으면 무게중심이 조금 달라지겠지만, 첫 결합부터 위화감이 전혀 없습니다.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              오히려 라인을 감았을 때 실전 밸런스는 더 좋아집니다. 비중이 높은 싱킹 라인이 스풀에 얹히면 무게중심이 손바닥 중앙 쪽으로 2~3cm 살짝 이동하게 되는데, 물 위에서 18m 가까이 무거운 라인을 뽑아내 2분 30초~3분씩 초저속 8자 리트리브를 이어갈 때 릴 쪽 무게가 팁 쏠림을 자연스럽게 상쇄해 주거든요. 손목 피로가 확 줄어드는 구조입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Single Wide Photo Slot -->
+        <figure class="mt-9">
+          <div class="photo-slot group relative aspect-[16/10] sm:aspect-video w-full rounded-xl overflow-hidden border border-gray-200 dark:border-slateborder bg-gray-100 dark:bg-slatecard wireframe-grid cursor-pointer transition-all hover:border-backing/60"
+               data-src="../../assets/images/sage-arrow-790/arrow-balance.jpg">
+            <img src="../../assets/images/sage-arrow-790/arrow-balance.jpg" alt="Sage ARROW 790-4 & Sage 2050 Balance Point" class="slot-img hidden w-full h-full object-cover" />
+            <div class="slot-placeholder absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <span class="font-mono text-xs uppercase tracking-widest text-backing mb-1">PHOTO 03 · BALANCE POINT</span>
+              <span class="font-mono text-xs text-gray-500 dark:text-mutedslate bg-white/80 dark:bg-slatebg/80 px-2.5 py-1 rounded border border-gray-200 dark:border-slateborder">images/arrow-balance.jpg</span>
+              <span class="text-[11px] text-gray-400 dark:text-mutedslate/70 mt-2">클릭하여 로컬 사진 미리보기</span>
+            </div>
+            <button type="button" class="slot-reset hidden absolute top-3 right-3 px-2.5 py-1 rounded bg-black/70 hover:bg-backing text-white font-mono text-[11px] no-print">RESET</button>
+            <input type="file" accept="image/*" class="slot-input hidden" />
+          </div>
+          <figcaption class="mt-3 text-xs sm:text-sm text-gray-500 dark:text-mutedslate leading-relaxed flex items-start gap-2">
+            <span class="text-backing font-mono shrink-0">FIG 03.</span>
+            <span>배킹만 감긴 상태에서 엄지와 검지가 닿는 그립 맨 앞단에 정확히 잡힌 수평. 라인 장착 후 실전에서의 완벽한 무게 배분을 예고한다.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 03 -->
+      <section id="sec-03" class="scroll-mt-24 reveal">
+        <div class="flex items-baseline gap-3 mb-7 pb-3 border-b border-gray-200 dark:border-slateborder">
+          <span class="font-display text-2xl sm:text-3xl font-bold text-backing">03</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+            “7번인데 왜 이렇게 날렵해?” — RIO Gold XP WF7F의 반전
+          </h2>
+        </div>
+
+        <div class="space-y-6 text-[15px] sm:text-base leading-[1.82]">
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              월요일 도착 예정인 싱킹 라인에 앞서 <strong class="text-gray-900 dark:text-silvertext">RIO Elite Gold XP WF7F</strong>가 먼저 도착했습니다. 박스를 열고 직접 라인을 만져보셨을 때 의외의 반응을 보이셨죠.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              사진 찍는다고 개봉해 봤는데, 7번 라인이라 당연히 엄청 굵고 투박할 줄 알았거든요. 그런데 손끝에 닿는 느낌이 전혀 다르네요. 물론 헤드부는 좀 굵겠지만, 전체적으로 굉장히 날렵하고 매끈하게 뽑혔습니다.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              스펙이 그 이유를 정확히 설명해 줍니다. 1/2 사이즈 헤비(30ft 198gr)로 패스트 액션 로드를 경쾌하게 로딩하면서도, 전체 헤드 길이가 44ft(13.4m, 272gr)로 길게 빠져 무게가 한곳에 뭉치지 않고 고르게 분산되어 있거든요. 저신축 코어(ConnectCore Plus)와 SlickCast 코팅 덕분에 부피를 억지로 키우지 않고도 탄탄한 밀도를 챙겼고, 모스·일렉트릭 그린·그레이 3색 SureFire 컬러링으로 슈팅 포인트까지 한눈에 읽힙니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Taper Bar Diagram (RIO Elite Gold XP WF7F) -->
+        <div class="mt-9 p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="font-mono text-[11px] text-backing uppercase tracking-widest">Taper Profile · SureFire 3-Color</span>
+              <h3 class="font-display font-bold text-base sm:text-lg text-gray-900 dark:text-white">RIO Elite Gold XP WF7F (Total 100ft / 30.5m)</h3>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-slatebg border border-gray-200 dark:border-slateborder text-gray-700 dark:text-silvertext">30ft: 198gr</span>
+              <span class="px-2 py-0.5 rounded bg-backing/15 border border-backing/30 text-backing font-semibold">44ft Head: 272gr</span>
+            </div>
+          </div>
+
+          <!-- Responsive SVG Taper Visualization -->
+          <div class="w-full overflow-x-auto pb-2">
+            <svg viewBox="0 0 800 130" class="w-full min-w-[540px] h-auto" role="img" aria-label="RIO Elite Gold XP WF7F Taper Diagram">
+              <!-- Guide lines -->
+              <line x1="20" y1="60" x2="780" y2="60" stroke="currentColor" class="text-gray-300 dark:text-slateborder" stroke-dasharray="4 4" stroke-width="1" />
+
+              <!-- Running Line (Gray - 56ft) -->
+              <rect x="20" y="56" width="380" height="8" rx="4" fill="#9aa5b1" />
+              <!-- Back Taper (Electric Green) -->
+              <polygon points="400,56 540,42 540,78 400,64" fill="#a4e639" />
+              <!-- Body (Moss) -->
+              <rect x="540" y="42" width="175" height="36" fill="#6b7d47" />
+              <!-- Front Taper (Moss) -->
+              <polygon points="715,42 770,56 770,64 715,78" fill="#6b7d47" />
+              <!-- Welded Loop -->
+              <circle cx="776" cy="60" r="5" fill="none" stroke="#6b7d47" stroke-width="2.5" />
+
+              <!-- Head Bracket (44ft) -->
+              <line x1="400" y1="95" x2="770" y2="95" stroke="#f05a28" stroke-width="1.5" />
+              <line x1="400" y1="90" x2="400" y2="100" stroke="#f05a28" stroke-width="1.5" />
+              <line x1="770" y1="90" x2="770" y2="100" stroke="#f05a28" stroke-width="1.5" />
+              <text x="585" y="114" text-anchor="middle" fill="#f05a28" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">
+                HEAD LENGTH: 44ft (13.4m) · 272gr
+              </text>
+
+              <!-- Section Labels -->
+              <text x="210" y="34" text-anchor="middle" fill="currentColor" class="text-gray-500 dark:text-mutedslate" font-family="JetBrains Mono, monospace" font-size="11">
+                RUNNING LINE · GRAY (56ft)
+              </text>
+              <text x="470" y="28" text-anchor="middle" fill="#a4e639" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                REAR TAPER · ELECTRIC GREEN
+              </text>
+              <text x="645" y="28" text-anchor="middle" fill="#8fa365" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+                BODY &amp; FRONT · MOSS
+              </text>
+            </svg>
+          </div>
+
+          <!-- Key Tech Tags -->
+          <div class="mt-3 pt-3 border-t border-gray-100 dark:border-slateborder/70 flex flex-wrap gap-2 font-mono text-[11px] text-gray-500 dark:text-mutedslate">
+            <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-slatebg">1/2-Size Heavy</span>
+            <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-slatebg">ConnectCore Plus</span>
+            <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-slatebg">SlickCast</span>
+            <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-slatebg">MaxFloat Tip</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Photo Grid -->
+        <figure class="mt-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="photo-slot group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 dark:border-slateborder bg-gray-100 dark:bg-slatecard wireframe-grid cursor-pointer transition-all hover:border-backing/60"
+                 data-src="../../assets/images/sage-arrow-790/gold-xp-spec.jpg">
+              <img src="../../assets/images/sage-arrow-790/gold-xp-spec.jpg" alt="RIO Gold XP WF7F Package & Spec" class="slot-img hidden w-full h-full object-cover" />
+              <div class="slot-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-backing mb-1">PHOTO 04 · SPEC LABEL</span>
+                <span class="font-mono text-[11px] text-gray-500 dark:text-mutedslate bg-white/80 dark:bg-slatebg/80 px-2 py-0.5 rounded border border-gray-200 dark:border-slateborder">images/gold-xp-spec.jpg</span>
+                <span class="text-[11px] text-gray-400 dark:text-mutedslate/70 mt-2">클릭하여 로컬 사진 미리보기</span>
+              </div>
+              <button type="button" class="slot-reset hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 hover:bg-backing text-white font-mono text-[10px] no-print">RESET</button>
+              <input type="file" accept="image/*" class="slot-input hidden" />
+            </div>
+
+            <div class="photo-slot group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 dark:border-slateborder bg-gray-100 dark:bg-slatecard wireframe-grid cursor-pointer transition-all hover:border-backing/60"
+                 data-src="../../assets/images/sage-arrow-790/gold-xp-loop.jpg">
+              <img src="../../assets/images/sage-arrow-790/gold-xp-loop.jpg" alt="RIO Gold XP WF7F Front Welded Loop" class="slot-img hidden w-full h-full object-cover" />
+              <div class="slot-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-backing mb-1">PHOTO 05 · WELDED LOOP</span>
+                <span class="font-mono text-[11px] text-gray-500 dark:text-mutedslate bg-white/80 dark:bg-slatebg/80 px-2 py-0.5 rounded border border-gray-200 dark:border-slateborder">images/gold-xp-loop.jpg</span>
+                <span class="text-[11px] text-gray-400 dark:text-mutedslate/70 mt-2">클릭하여 로컬 사진 미리보기</span>
+              </div>
+              <button type="button" class="slot-reset hidden absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 hover:bg-backing text-white font-mono text-[10px] no-print">RESET</button>
+              <input type="file" accept="image/*" class="slot-input hidden" />
+            </div>
+          </div>
+          <figcaption class="mt-3 text-xs sm:text-sm text-gray-500 dark:text-mutedslate leading-relaxed flex items-start gap-2">
+            <span class="text-backing font-mono shrink-0">FIG 04-05.</span>
+            <span>44ft 미드 헤드와 MaxFloat 팁, 깔끔하게 마감된 프론트 웰디드 루프. 7번 특유의 파워에 5~6번의 섬세함을 얹어주는 멀티퍼포즈 설계다.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 04 -->
+      <section id="sec-04" class="scroll-mt-24 reveal">
+        <div class="flex items-baseline gap-3 mb-7 pb-3 border-b border-gray-200 dark:border-slateborder">
+          <span class="font-display text-2xl sm:text-3xl font-bold text-backing">04</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+            겨울 심해 타격조에서 봄날의 원로드 전천후까지
+          </h2>
+        </div>
+
+        <div class="space-y-6 text-[15px] sm:text-base leading-[1.82]">
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              이 두 장비를 나란히 놓고 보시면서 새로운 실전 구상이 하나 떠오르셨다고요?
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              네. 애로우 790-4와 Gold XP WF7F의 조합이 생각보다 훨씬 경쾌해서, 아예 <strong class="text-gray-900 dark:text-white underline decoration-backing/70 underline-offset-4">이 조합을 메인으로 아침부터 저녁까지 전천후 채비를 꾸려봐도 정말 재밌겠다</strong>는 생각이 들었습니다. 올겨울엔 계획대로 소나 타이탄 3D를 물려 5m 바닥권을 정밀하게 공략하고, 내년 봄에는 이 플로팅 조합으로 여유 있게 원로드 낚시를 한 번 즐겨보려고 합니다.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+            <div class="sm:w-24 shrink-0 pt-1">
+              <span class="inline-block font-mono text-xs font-semibold tracking-wider px-2.5 py-1 rounded bg-gray-200 dark:bg-slateborder text-gray-700 dark:text-silvertext">LAB</span>
+            </div>
+            <p class="text-gray-600 dark:text-mutedslate">
+              변덕스러운 봄바람은 7번 패스트 로드의 허리 힘으로 뚫어내고, 아침 인디케이터·스트리머부터 해질녘 상층부 라이즈까지 멀티퍼포즈 테이퍼로 모두 소화하는 완벽한 '봄날 미니멀 세팅'이 되겠네요. 본격적인 출조 전, 첫 테스트는 어떻게 진행하실 계획인가요?
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-slatecard border border-gray-200/80 dark:border-slateborder">
+            <div class="sm:w-24 shrink-0 pt-0.5">
+              <span class="inline-block font-sans text-xs font-bold tracking-wide px-2.5 py-1 rounded bg-backing/15 text-backing border border-backing/30">낚시대장</span>
+            </div>
+            <p class="text-gray-900 dark:text-silvertext">
+              새 라인을 아스콘 바닥에 바로 긁을 순 없으니, 평소 연습용으로 쓰는 6번 라인을 애로우에 한 번 걸어보려고요. 7번 블랭크에 6번 라인을 얹었을 때 어떤 손맛으로 화답할지 진짜 궁금하거든요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PART 2 UPDATE PENDING CARD ==================== -->
+      <section id="part-2" class="scroll-mt-24 reveal">
+        <div class="relative overflow-hidden rounded-2xl border border-backing/40 bg-gradient-to-br from-white to-gray-50 dark:from-[#192028] dark:to-slatecard p-6 sm:p-8 shadow-lg">
+          <!-- Decorative Orange Accent Line -->
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-backing via-orange-400 to-transparent"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-backing/15 border border-backing/30 text-backing font-mono text-xs font-semibold tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-backing animate-pulse"></span>
+              PART 2 · UPDATE 예정
+            </span>
+            <span class="font-mono text-[11px] text-gray-500 dark:text-mutedslate">FIELD TEST LOG</span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            아스콘 위 첫 마수걸이: 테스트 캐스팅
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-mutedslate mb-6">
+            ※ 아스콘 연습장 6번 언더라인 시타 후 아래 항목 업데이트 예정
+          </p>
+
+          <!-- 4 Structured Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white/80 dark:bg-slatebg/70 border border-gray-200 dark:border-slateborder">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold text-backing">01</span>
+                <h3 class="font-bold text-sm text-gray-900 dark:text-silvertext">근거리(10m 이내) 로딩감</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-mutedslate leading-relaxed">
+                팁 반응 속도 및 캐스팅 타이밍 체감
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/80 dark:bg-slatebg/70 border border-gray-200 dark:border-slateborder">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold text-backing">02</span>
+                <h3 class="font-bold text-sm text-gray-900 dark:text-silvertext">중·장거리(13~15m 이상) 롱 캐리</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-mutedslate leading-relaxed">
+                허리 탄성이 깨어나는 지점과 루프 형성력
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/80 dark:bg-slatebg/70 border border-gray-200 dark:border-slateborder">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold text-backing">03</span>
+                <h3 class="font-bold text-sm text-gray-900 dark:text-silvertext">복원력 &amp; 스윙 웨이트</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-mutedslate leading-relaxed">
+                실제 캐스팅 시 '뻣뻣한데 부드러운' 감각의 재확인
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/80 dark:bg-slatebg/70 border border-gray-200 dark:border-slateborder">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="font-mono text-xs font-bold text-backing">04</span>
+                <h3 class="font-bold text-sm text-gray-900 dark:text-silvertext">한 줄 총평</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-mutedslate leading-relaxed">
+                소나 타이탄 3D / Gold XP WF7F 실전 투입 전 최종 기대치
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gray-200 dark:border-slateborder bg-white/50 dark:bg-[#0c0f13]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-sm tracking-[0.12em] text-gray-900 dark:text-silvertext">
+          CADDIS-GR <span class="text-backing">LAB</span>
+        </p>
+        <p class="font-mono text-xs text-gray-500 dark:text-mutedslate mt-1">
+          Fly Fishing Field Logs &amp; Gear Archive
+        </p>
+      </div>
+
+      <button id="back-to-top" type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 dark:border-slateborder bg-white dark:bg-slatecard hover:border-backing text-xs font-mono text-gray-700 dark:text-silvertext transition-colors no-print">
+        <svg class="w-3.5 h-3.5 text-backing" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M18 15l-6-6-6 6"></path>
+        </svg>
+        BACK TO TOP
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Reading Progress Bar
+      const progressBar = document.getElementById('reading-progress');
+      const updateProgress = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = `${percent}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. Dark / Light Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      const syncThemeLabel = () => {
+        themeLabel.textContent = htmlEl.classList.contains('dark') ? 'DARK' : 'LIGHT';
+      };
+      syncThemeLabel();
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        syncThemeLabel();
+      });
+
+      // 3. Print Button
+      document.getElementById('print-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // 4. Back to Top
+      document.getElementById('back-to-top').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 5. Scroll Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 6. Interactive Photo Slots (GitHub Pages auto-load + Local FileReader Preview)
+      const slots = document.querySelectorAll('.photo-slot');
+      slots.forEach((slot) => {
+        const img = slot.querySelector('.slot-img');
+        const placeholder = slot.querySelector('.slot-placeholder');
+        const input = slot.querySelector('.slot-input');
+        const resetBtn = slot.querySelector('.slot-reset');
+
+        // If the deployed relative image actually exists, show it automatically
+        img.addEventListener('load', () => {
+          if (img.naturalWidth > 0) {
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+          }
+        });
+
+        // Cached images can finish loading before this script binds the load event,
+        // in which case 'load' never fires. Reveal them right away if already complete.
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        }
+
+        // If image fails to load (local preview before deploying images/), keep wireframe placeholder
+        img.addEventListener('error', () => {
+          img.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+          resetBtn.classList.add('hidden');
+        });
+
+        // Trigger file picker on slot click
+        slot.addEventListener('click', (e) => {
+          if (e.target === resetBtn) return;
+          input.click();
+        });
+
+        // Preview local image via FileReader
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            img.src = ev.target.result;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            resetBtn.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Reset to placeholder / original relative path
+        resetBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          input.value = '';
+          img.src = slot.dataset.src || '';
+          img.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+          resetBtn.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

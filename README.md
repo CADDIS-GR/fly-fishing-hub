@@ -8,7 +8,7 @@ https://caddis-gr.github.io/fly-fishing-hub/
 
 ## Integrated archive
 
-- Field Log: 19편
+- Field Log: 20편
 - Gear: 리뷰·현장 보고서 19편 + Gear Note 1편
 - Fly Patterns: 14편
 - Research: 핵심 연구 4편 + 이전 테크닉 17편

@@ -151,6 +151,56 @@ h2.ch-title{
 .count-num.gold{color:var(--gold)}
 .count-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-soft);margin-top:6px;display:block}
 
+/* ── HOOK PATTERN GRID ── */
+.hook-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0}
+@media(max-width:640px){.hook-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── WATER COLUMN CARD ── */
+.wc-card{
+  position:relative;margin:32px 0 40px;border:1px solid var(--rule);border-radius:14px;
+  background-color:#faf7f2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='6' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fff8f0' surfaceScale='1.2'%3E%3CfeDistantLight azimuth='50' elevation='65'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23p)' opacity='0.7'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:500px 500px;
+  box-shadow:0 2px 16px rgba(45,82,72,.07);overflow:hidden;
+}
+.wc-head{padding:24px 26px 0}
+.wc-kicker{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--water);display:flex;align-items:center;gap:10px}
+.wc-kicker::after{content:'';flex:1;height:1px;background:var(--rule)}
+.wc-title{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--ink);margin-top:10px;line-height:1.35}
+.wc-sub{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
+.wc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 26px 0}
+.wc-tab{
+  appearance:none;-webkit-appearance:none;font-family:inherit;cursor:pointer;
+  background:rgba(74,124,111,.05);border:1px solid var(--rule);border-radius:10px;
+  padding:12px 6px 13px;text-align:center;transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.wc-tab:hover{background:rgba(74,124,111,.11);border-color:var(--water-lt)}
+.wc-tab:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.wc-depth{display:block;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.03em;color:var(--water-dk);line-height:1.3}
+.wc-label{display:block;font-size:12px;color:var(--ink-mid);margin-top:3px;line-height:1.4;word-break:keep-all}
+.wc-count{display:block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);margin-top:7px}
+.wc-tab[aria-pressed="true"]{background:var(--water-dk);border-color:var(--water-dk);box-shadow:0 3px 12px rgba(45,82,72,.22)}
+.wc-tab[aria-pressed="true"] .wc-depth{color:#fff}
+.wc-tab[aria-pressed="true"] .wc-label{color:rgba(255,255,255,.84)}
+.wc-tab[aria-pressed="true"] .wc-count{color:var(--water-lt)}
+.wc-panel{margin-top:18px;border-top:1px solid var(--rule);background:rgba(74,124,111,.045);padding:20px 26px 24px}
+.wc-panel-body{margin:0;font-size:15px;line-height:1.85;color:var(--ink-mid);border-left:3px solid var(--water);padding-left:16px;animation:wcIn .28s ease}
+.wc-panel-body[hidden]{display:none}
+.wc-panel-body strong{color:var(--water-dk);font-weight:700}
+@keyframes wcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+  .wc-head{padding:20px 18px 0}
+  .wc-title{font-size:17.5px}
+  .wc-sub{font-size:12px}
+  .wc-tabs{gap:6px;padding:14px 18px 0}
+  .wc-tab{padding:10px 3px 11px}
+  .wc-depth{font-size:11.5px}
+  .wc-label{font-size:10.5px}
+  .wc-count{font-size:10px;margin-top:5px}
+  .wc-panel{padding:18px 18px 20px}
+  .wc-panel-body{font-size:14px;padding-left:12px}
+}
+
 /* ── GEAR BOX ── */
 .gear-box{background:var(--ink);color:#e8e8e8;border-radius:14px;padding:28px 32px;margin:32px 0}
 .gear-box h3{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--water-lt);margin-bottom:18px}
@@ -315,6 +365,7 @@ footer p{font-size:12px}
         <span class="pattern-item plain">축광비드 스트리머</span>
         <span class="pattern-item plain">미니 버거 (#16)</span>
         <span class="pattern-item plain">Chironomid Pupa</span>
+        <span class="pattern-item plain">밸런스드 리치</span>
       </div>
     </div>
   </div>
@@ -333,10 +384,11 @@ footer p{font-size:12px}
 
   <div style="overflow:hidden;border-radius:12px;margin:28px 0"><span class="lb-trigger" onclick="openLb(0)"><img data-k="n01" alt="아침의 한터낚시터 전경 · 바람 한 점 없이 잔잔한 수면" style="aspect-ratio:16/9;height:auto"></span></div>
 
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:28px 0">
+  <div class="hook-grid">
     <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(10)"><img data-k="n11" alt="축광비드 스트리머" style="aspect-ratio:3/2;height:auto"></span></div>
     <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(11)"><img data-k="n12" alt="미니 버거 (#16)" style="aspect-ratio:3/2;height:auto"></span></div>
     <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(12)"><img data-k="n13" alt="Chironomid Pupa" style="aspect-ratio:3/2;height:auto"></span></div>
+    <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(15)"><img data-k="n16" alt="밸런스드 리치" style="aspect-ratio:3/2;height:auto"></span></div>
   </div>
 
   <div class="sec-title">Chapter 01 · Dawn Preview</div>
@@ -358,6 +410,36 @@ footer p{font-size:12px}
   <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:28px 0">
     <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(2)"><img data-k="n03" alt="보라색 패턴을 물고 올라온 송어" style="aspect-ratio:3/4;height:auto"></span></div>
     <div style="overflow:hidden;border-radius:12px"><span class="lb-trigger" onclick="openLb(3)"><img data-k="n04" alt="Chironomid Pupa를 물고 나온 송어" style="aspect-ratio:3/4;height:auto"></span></div>
+  </div>
+
+  <div class="wc-card" id="wc-card">
+    <div class="wc-head">
+      <span class="wc-kicker">Water Column · 2026.12.12</span>
+      <h3 class="wc-title">그날, 송어는 어디에 있었나</h3>
+      <p class="wc-sub">수층을 눌러보면 그날의 반응이 나옵니다.</p>
+    </div>
+    <div class="wc-tabs" role="group" aria-label="수층별 조황">
+      <button class="wc-tab" type="button" aria-pressed="true" data-wc="0">
+        <span class="wc-depth">1~1.5m</span>
+        <span class="wc-label">새벽 상층</span>
+        <span class="wc-count">11수</span>
+      </button>
+      <button class="wc-tab" type="button" aria-pressed="false" data-wc="1">
+        <span class="wc-depth">표층~중하층</span>
+        <span class="wc-label">마이크로 님핑</span>
+        <span class="wc-count">20수</span>
+      </button>
+      <button class="wc-tab" type="button" aria-pressed="false" data-wc="2">
+        <span class="wc-depth">약 5m</span>
+        <span class="wc-label">바닥 풀싱킹</span>
+        <span class="wc-count">2수</span>
+      </button>
+    </div>
+    <div class="wc-panel">
+      <p class="wc-panel-body" data-wc-panel="0"><strong>1~1.5m 새벽 상층</strong> — 야간케미 달고 시작한 새벽 1~1.5m 상층부. 두 번 캐스팅에 한 마리꼴로 반응이 거의 느나! 수준이었고, 한 시간 남짓에 11수가 나왔다.</p>
+      <p class="wc-panel-body" data-wc-panel="1" hidden><strong>표층~중하층 마이크로 님핑</strong> — 바닥 반응이 툭툭거릴 뿐이라 채비를 올리고 또 올려 찾은 자리. Chironomid Pupa와 마이크로 님핑으로 오후 2시 이후를 지배하며 두 조의 채비가 20수를 꺼냈다.</p>
+      <p class="wc-panel-body" data-wc-panel="2" hidden><strong>약 5m 바닥 풀싱킹</strong> — 피딩이 지나 바닥으로 내려간 송어를 쫓아 Sage Arrow 790-4 + SA Sonar Titan 3D i/2/3 WF6S 풀싱킹 채비로 구출한 두 마리. 새 7번대의 첫 마수걸이였다.</p>
+    </div>
   </div>
 
   <div class="sec-title">Chapter 03 · Micro Nymphing</div>
@@ -461,7 +543,7 @@ footer p{font-size:12px}
     <div class="spec-row"><dt>조과</dt><dd>총 29수 (새벽 1시간 11수 · 바닥 풀싱킹 2수 · 마이크로 님핑 20수)</dd></div>
     <div class="spec-row"><dt>기온 · 바람</dt><dd>-1℃ ~ 8℃ · 종일 바람 한 점 없던 날</dd></div>
     <div class="spec-row"><dt>수심 / 수온</dt><dd>발 앞 수심 5미터 정도 / 표층 수온 12도 (측정 오차 추정 · 7도로 예측됨)</dd></div>
-    <div class="spec-row"><dt>패턴</dt><dd>축광비드 스트리머 · 미니 버거(#16) · Chironomid Pupa</dd></div>
+    <div class="spec-row"><dt>패턴</dt><dd>축광비드 스트리머 · 미니 버거(#16) · Chironomid Pupa · 밸런스드 리치</dd></div>
     <div class="spec-row"><dt>채비</dt><dd>1. T&amp;T Paradigm 905-4 (미디엄) + SA Mastery DT5F<br>2. Sage DS2 690-2 + Snowbee XS Plus Buzzer 2 Sink Tip<br>3. Sage Arrow 790-4 (패스트) + SA Sonar Titan 3D i/2/3 WF6S<br>4. Hardy Zenith Sintrix 590-4 + Rio Elite Stillwater Floater WF5F</dd></div>
   </dl>
 
@@ -491,6 +573,7 @@ footer p{font-size:12px}
     <div class="gallery-item"><span class="lb-trigger" onclick="openLb(12)"><img data-k="n13" alt="Chironomid Pupa"></span></div>
     <div class="gallery-item"><span class="lb-trigger" onclick="openLb(13)"><img data-k="n14" alt="마이크로 님프 패턴들"></span></div>
     <div class="gallery-item"><span class="lb-trigger" onclick="openLb(14)"><img data-k="n15" alt="낚시대장 캐리커처"></span></div>
+    <div class="gallery-item"><span class="lb-trigger" onclick="openLb(15)"><img data-k="n16" alt="밸런스드 리치"></span></div>
   </div>
 </section>
 
@@ -530,7 +613,8 @@ const IMGS={
   n12:'../../assets/images/field-log-2026-12-12/n12-fly-mini-bugger.jpg',
   n13:'../../assets/images/field-log-2026-12-12/n13-fly-chironomid-pupa.jpg',
   n14:'../../assets/images/field-log-2026-12-12/n14-fly-micro-nymphs-hand.jpg',
-  n15:'../../assets/images/field-log-2026-12-12/n15-caddis-captain-caricature.jpg'
+  n15:'../../assets/images/field-log-2026-12-12/n15-caddis-captain-caricature.jpg',
+  n16:'../../assets/images/field-log-2026-12-12/n16-fly-balanced-leech.jpg'
 };
 const LB_ITEMS=[
   {k:'n01',cap:'2026.12.12 · 한터낚시터 · 바람 한 점 없이 잔잔한 아침 전경'},
@@ -547,7 +631,8 @@ const LB_ITEMS=[
   {k:'n12',cap:'2026.12.12 · 미니 버거 (#16)'},
   {k:'n13',cap:'2026.12.12 · Chironomid Pupa'},
   {k:'n14',cap:'2026.12.12 · 손바닥 위 마이크로 님프 패턴들'},
-  {k:'n15',cap:'2026.12.12 · 낚시대장 · CADDIS-GR LAB'}
+  {k:'n15',cap:'2026.12.12 · 낚시대장 · CADDIS-GR LAB'},
+  {k:'n16',cap:'2026.12.12 · 밸런스드 리치'}
 ];
 document.querySelectorAll('img[data-k]').forEach(i=>{i.src=IMGS[i.dataset.k]});
 document.querySelector('.hero').style.backgroundImage='url('+IMGS.n01+')';
@@ -558,6 +643,25 @@ function closeLb(){document.getElementById('lb').classList.remove('open');docume
 function moveLb(d){lbIdx=(lbIdx+d+LB_ITEMS.length)%LB_ITEMS.length;showLb()}
 document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')moveLb(-1);if(e.key==='ArrowRight')moveLb(1)});
 document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb()});
+// 수층별 클릭 카드 (Chapter 02)
+(function(){
+  const card=document.getElementById('wc-card');if(!card)return;
+  const tabs=[...card.querySelectorAll('.wc-tab')];
+  const panels=[...card.querySelectorAll('.wc-panel-body')];
+  function select(i){
+    tabs.forEach((t,ti)=>t.setAttribute('aria-pressed',ti===i?'true':'false'));
+    panels.forEach((p,pi)=>{p.hidden=pi!==i;if(pi===i){p.style.animation='none';void p.offsetWidth;p.style.animation=''}});
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+  card.querySelector('.wc-tabs').addEventListener('keydown',e=>{
+    const cur=tabs.findIndex(t=>t.getAttribute('aria-pressed')==='true');
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      const next=(cur+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      select(next);tabs[next].focus();
+    }
+  });
+})();
 // Opening bumper video (plays on open; ?bumper=0 turns it off; skipped on back/forward)
 (function(){
   const INTRO_SRC='../../assets/images/field-log-2026-12-12/hanter-intro-bumper.mp4';

@@ -12,12 +12,23 @@
 </head>
 <body>
   <div>
-    <div class="label">390 × 1100 (iPhone 15)</div>
-    <iframe src="2026-12-12-hanter.html?bumper=0#wc-card" width="390" height="1100"></iframe>
+    <div class="label">390 x 1200 (iPhone 15)</div>
+    <iframe id="f390" src="2026-12-12-hanter.html?bumper=0" width="390" height="1200"></iframe>
   </div>
   <div>
-    <div class="label">360 × 1100</div>
-    <iframe src="2026-12-12-hanter.html?bumper=0#wc-card" width="360" height="1100"></iframe>
+    <div class="label">360 x 1200</div>
+    <iframe id="f360" src="2026-12-12-hanter.html?bumper=0" width="360" height="1200"></iframe>
   </div>
+<script>
+  function jump(f){
+    var c=f.contentDocument.getElementById('wc-card');
+    if(c){ f.contentWindow.scrollTo(0, c.getBoundingClientRect().top + f.contentWindow.scrollY - 56); }
+  }
+  ['f390','f360'].forEach(function(id){
+    var f=document.getElementById(id);
+    f.addEventListener('load', function(){ setTimeout(function(){ jump(f); }, 300); });
+    if(f.contentDocument && f.contentDocument.readyState==='complete') jump(f);
+  });
+</script>
 </body>
 </html>

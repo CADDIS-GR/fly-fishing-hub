@@ -5,7 +5,6 @@
 <title>water column card · mobile check</title>
 <style>
   body{margin:0;background:#333;font-family:monospace;color:#ddd;display:flex;gap:24px;padding:20px;align-items:flex-start}
-  .frame{background:#eee}
   .label{font-size:11px;color:#aaa;margin-bottom:6px}
   iframe{border:0;display:block;background:#fff}
 </style>
@@ -21,13 +20,21 @@
   </div>
 <script>
   function jump(f){
-    var c=f.contentDocument.getElementById('wc-card');
-    if(c){ f.contentWindow.scrollTo(0, c.getBoundingClientRect().top + f.contentWindow.scrollY - 56); }
+    try{
+      var d=f.contentDocument, w=f.contentWindow;
+      var c=d&&d.getElementById('wc-card');
+      if(!c) return false;
+      var target=c.getBoundingClientRect().top + w.scrollY - 56;
+      w.scrollTo(0, target);
+      return Math.abs(w.scrollY - target) < 4;
+    }catch(e){ return false; }
   }
   ['f390','f360'].forEach(function(id){
-    var f=document.getElementById(id);
-    f.addEventListener('load', function(){ setTimeout(function(){ jump(f); }, 300); });
-    if(f.contentDocument && f.contentDocument.readyState==='complete') jump(f);
+    var f=document.getElementById(id), n=0;
+    var t=setInterval(function(){
+      n++;
+      if(jump(f) || n>40) clearInterval(t);
+    }, 250);
   });
 </script>
 </body>

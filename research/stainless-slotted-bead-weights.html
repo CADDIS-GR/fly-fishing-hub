@@ -1,664 +1,1199 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>0.096g과 0.159g — 빗나간 화살, 그리고 저울이 남긴 것 | CADDIS-GR LAB</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --bg:#eef1ef; --paper:#fbfcfb; --ink:#16212b; --ink2:#4c5a66; --line:#d5dcd8;
-    --copper:#a85f2c; --copper-bg:#f6e8dc; --orange:#e63e12; --orange-bg:#fde7df;
-    --lcd:#19c95c; --lcd-bg:#0d2b1a; --purple:#3d2c72; --purple-bg:#e7e2f5;
-    --steel:#5b6b78; --steel-bg:#e6ebee; --water:#dcebe9; --mud:#8a7a5f;
-    --card:#ffffff; --shadow:0 1px 2px rgba(22,33,43,.06),0 8px 28px rgba(22,33,43,.07);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#10161c; --paper:#151e26; --ink:#e8eef2; --ink2:#9fb0bc; --line:#2a3641;
-      --copper:#e09a5f; --copper-bg:#33241a; --orange:#ff7a4d; --orange-bg:#38211a;
-      --lcd:#2ee66b; --lcd-bg:#0a2013; --purple:#b3a4e8; --purple-bg:#262040;
-      --steel:#a7b8c4; --steel-bg:#222e38; --water:#1b2f33; --mud:#a08c68;
-      --card:#18222c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    line-height:1.65; word-break:keep-all;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  }
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
-  button{min-height:40px;font:inherit;cursor:pointer}
-  img{display:block;max-width:100%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0.096g과 0.159g — 빗나간 화살, 그리고 저울이 남긴 것 | Fulling Mill 스테인리스 슬로티드 비드 리뷰 · CADDIS-GR LAB</title>
+    <meta name="description" content="Fulling Mill 스테인리스 슬로티드 비드 2.5mm 리뷰 — 지그훅에 맞는 브라스급 무게의 기대, Riwonas 0.001g 저울 실측(0.034g · 0.043g), 완성 플라이 0.159g과 0.096g, 그리고 0.063g의 반전.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        :root {
+            --navy:       #18233c;
+            --navy-mid:   #25355a;
+            --navy-lt:    #415886;
+            --paper:      #f8f6f0;
+            --paper-2:    #edeae1;
+            --paper-card: #ffffff;
+            --gold:       #b8952a;
+            --gold-lt:    #f4eccf;
+            --red-accent: #a6262e;
+            --red-soft:   #fbeeee;
+            --rule:       #d8d2c4;
+            --ink:        #1c1c1c;
+            --ink-mid:    #444444;
+            --ink-soft:   #7a7a7a;
+            --water:      #3e6f63;
+            --water-dk:   #23433c;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+            overflow-x: hidden;
+        }
+        .serif { font-family: 'DM Serif Display', serif; }
+        .mono  { font-family: 'DM Mono', monospace; }
 
-  /* hub nav */
-  .hubnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 2px 0;font-size:13px;font-weight:700}
-  .hubnav .home{margin-left:auto}
-  .hubnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .15s,color .15s}
-  .hubnav a:hover,.hubnav a:focus-visible{color:var(--orange);border-color:var(--orange)}
-  .hubnav.bottom{margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
-  .hubnav.bottom + footer{margin-top:14px;border-top:none;padding-top:0}
+        /* Top strip */
+        .top-strip {
+            background: var(--navy);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 24px;
+        }
+        .top-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .top-strip a {
+            color: #9cb0d1;
+            text-decoration: none;
+            transition: color .2s;
+            display: inline-flex;
+            align-items: center;
+            min-height: 32px;
+        }
+        .top-strip a:hover { color: #ffffff; }
+        .top-strip .strip-tag { color: #f3a4a9; }
 
-  /* record strip */
-  .strip{
-    display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 2px 12px;
-    border-bottom:2px solid var(--ink);font-size:13px;color:var(--ink2);
-  }
-  .strip b{color:var(--ink);font-weight:700}
-  .strip .tag{color:var(--orange);font-weight:800;letter-spacing:.04em}
-  .strip .arch{margin-left:auto;color:var(--orange);font-weight:800;text-decoration:none}
-  .strip .arch:hover,.strip .arch:focus-visible{text-decoration:underline}
+        /* Hero */
+        .hero {
+            background:
+                linear-gradient(to bottom, rgba(24,35,60,0.80) 0%, rgba(24,35,60,0.93) 100%),
+                url('../assets/images/stainless-slotted-bead-weights/ssb-06-copper-macro.jpg') center 42%/cover no-repeat;
+            color: #fff;
+            padding: 96px 24px 104px;
+            position: relative;
+        }
+        .hero-inner { max-width: 820px; margin: 0 auto; }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: #f3a4a9;
+            background: rgba(166,38,46,0.28);
+            border: 1px solid rgba(243,164,169,0.35);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(30px, 5.2vw, 50px);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin: 0 0 18px;
+            color: #ffffff;
+        }
+        .hero h1 em { font-style: normal; color: #f3a4a9; }
+        .hero-sub {
+            font-size: 17px;
+            color: #cdd4e2;
+            line-height: 1.75;
+            max-width: 700px;
+            margin: 0 0 22px;
+        }
+        .hero-meta {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .06em;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.9;
+        }
+        .hero-meta span { white-space: nowrap; }
+        .hero-meta .sep { margin: 0 8px; color: rgba(255,255,255,0.25); }
 
-  /* hero */
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:40px 0 8px;align-items:start}
-  .hero h1{font-size:clamp(30px,5.2vw,50px);line-height:1.22;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
-  .hero h1 .q{color:var(--copper)}
-  .hero p.lead{font-size:17px;color:var(--ink2);margin:0 0 26px;max-width:34em}
-  .lcd-row{display:flex;gap:12px;flex-wrap:wrap}
-  .lcd{
-    background:var(--lcd-bg);border-radius:12px;padding:14px 18px 12px;min-width:158px;flex:1;
-    box-shadow:inset 0 0 0 1px rgba(46,230,107,.25);
-  }
-  .lcd .who{font-size:12.5px;color:#9fd8b4;font-weight:600;letter-spacing:.03em}
-  .lcd .val{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:600;color:var(--lcd);line-height:1.15;text-shadow:0 0 14px rgba(46,230,107,.45)}
-  .lcd .val small{font-size:17px}
-  .lcd .sub{font-size:12.5px;color:#7fb894}
-  .hero-note{margin-top:16px;font-size:14.5px;color:var(--ink2)}
-  .hero-note b{color:var(--ink)}
-  figure{margin:0}
-  .hero figure img{border-radius:14px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
-  figcaption{font-size:13px;color:var(--ink2);margin-top:9px;line-height:1.55}
-  figcaption b{color:var(--ink)}
+        /* Container */
+        .content-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 48px 24px 88px;
+        }
 
-  /* sections */
-  section{padding-top:56px}
-  .chap{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px;flex-wrap:wrap}
-  .chap .no{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--orange);letter-spacing:.08em}
-  .chap h2{font-size:clamp(22px,3.4vw,30px);margin:0;font-weight:800;letter-spacing:-.015em}
-  .chap .en{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink2);letter-spacing:.06em}
-  section p{max-width:46em}
-  .muted{color:var(--ink2)}
-  .subhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:36px 0 12px;font-size:18px;font-weight:800;letter-spacing:-.01em}
-  .subhead .mono{font-size:12px;color:var(--ink2);font-weight:600;letter-spacing:.07em}
+        /* Spec Table Box */
+        .spec-box {
+            background: var(--paper-card);
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 44px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 28px;
+        }
+        @media(max-width:640px) { .spec-grid { grid-template-columns: 1fr; } }
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid #f0ede4;
+            padding-bottom: 10px;
+            min-width: 0;
+        }
+        .spec-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 4px;
+        }
+        .spec-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.6;
+        }
 
-  /* why */
-  .why{display:grid;grid-template-columns:1fr 340px;gap:36px;align-items:start}
-  .steps{display:grid;gap:0}
-  .step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
-  .step:last-child{border-bottom:none}
-  .step .n{
-    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-top:2px;
-    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;
-    background:var(--steel-bg);color:var(--steel);
-  }
-  .step.hot .n{background:var(--orange-bg);color:var(--orange)}
-  .step h3{margin:0 0 4px;font-size:16.5px}
-  .step p{margin:0;color:var(--ink2);font-size:15px}
-  .diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
-  .diagram svg{width:100%;height:auto;display:block}
-  .diagram figcaption{text-align:center}
+        /* Typography & Structure */
+        h2.section-title {
+            font-size: clamp(21px, 3.4vw, 24px);
+            font-weight: 700;
+            color: var(--navy);
+            margin-top: 60px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.01em;
+            line-height: 1.4;
+        }
+        h2.section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background: var(--red-accent);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        p {
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: var(--ink-mid);
+            line-height: 1.95;
+        }
+        p strong { color: var(--ink); font-weight: 700; }
+        .section-lead { margin-bottom: 24px; }
+        .micro-caption {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin: 26px 0 12px;
+        }
+        .hub-link {
+            color: var(--red-accent);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(166,38,46,0.35);
+            transition: border-color .2s, background-color .2s;
+        }
+        .hub-link:hover {
+            border-bottom-color: var(--red-accent);
+            background-color: var(--red-soft);
+        }
 
-  /* chart */
-  .chart-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-  .unit-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-  .unit-toggle button{border:none;background:transparent;padding:8px 18px;font-weight:700;font-size:14px;color:var(--ink2);min-height:40px}
-  .unit-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-  .chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 18px;box-shadow:var(--shadow)}
-  .bar-row{display:grid;grid-template-columns:170px 1fr 96px;gap:14px;align-items:center;padding:9px 0}
-  .bar-row .name{font-size:15px;font-weight:700;line-height:1.35}
-  .bar-row .name small{display:block;font-weight:500;color:var(--ink2);font-size:12.5px}
-  .track{height:30px;background:var(--bg);border-radius:7px;overflow:hidden}
-  .fill{height:100%;border-radius:7px;animation:barGrow 1s cubic-bezier(.2,.8,.2,1)}
-  @keyframes barGrow{from{width:0}}
-  .fill.brass{background:linear-gradient(90deg,#c9a227,#e3c558)}
-  .fill.copper{background:linear-gradient(90deg,#9c5524,#d98d4e)}
-  .fill.orange{background:linear-gradient(90deg,#d93a10,#ff6a35)}
-  .fill.tungsten{background:linear-gradient(90deg,#3c4a57,#71838f)}
-  .bar-row .num{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;text-align:right}
-  .bar-row .num small{font-size:12px;color:var(--ink2)}
-  .chart-foot{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;font-size:13.5px;color:var(--ink2)}
+        /* Photo Card */
+        .photo-card {
+            background: #ffffff;
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 32px 0;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+        }
+        .photo-card img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            cursor: zoom-in;
+        }
+        .photo-caption {
+            padding: 14px 20px;
+            font-size: 13px;
+            color: var(--ink-soft);
+            background: #faf8f5;
+            border-top: 1px solid #ede8de;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.7;
+        }
+        .photo-caption .tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            background: #eae5d8;
+            color: #555;
+            padding: 2px 8px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
 
-  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-  .finding{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
-  .finding .big{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600;line-height:1.2}
-  .finding h3{margin:6px 0 5px;font-size:15.5px}
-  .finding p{margin:0;font-size:14px;color:var(--ink2)}
-  .finding.c1 .big{color:var(--copper)} .finding.c2 .big{color:var(--orange)} .finding.c3 .big{color:var(--steel)}
+        /* Photo Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 40px;
+        }
+        @media(max-width:600px) { .gallery-grid { grid-template-columns: 1fr; } }
+        .gallery-item {
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: transform .3s ease;
+            display: block;
+        }
+        .gallery-item.tall img { aspect-ratio: 3/4; object-position: 50% 60%; }
+        .gallery-item:hover img { transform: scale(1.02); }
+        .gallery-info {
+            padding: 12px 16px;
+            font-size: 12px;
+            color: var(--ink-soft);
+            background: #faf8f5;
+            border-top: 1px solid #ede8de;
+            line-height: 1.65;
+        }
+        .gallery-info b { color: var(--ink); font-weight: 700; }
+        .gallery-info .num {
+            font-family: 'DM Mono', monospace;
+            font-weight: 500;
+            color: var(--navy);
+        }
+        .photo-hint {
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin: -26px 0 36px;
+        }
 
-  /* evidence cards */
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-  .card button.ph{border:none;padding:0;display:block;width:100%;background:none}
-  .card img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 72%}
-  .card .body{padding:13px 15px 15px}
-  .card .body h3{margin:0;font-size:15px;line-height:1.4}
-  .card .body .spec{font-size:12.5px;color:var(--ink2)}
-  .card .body .w{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;margin-top:6px}
-  .card .body .w small{font-size:13px;color:var(--ink2)}
-  .hint{font-size:13px;color:var(--ink2);margin-top:10px}
+        /* Prologue — the angler's own words */
+        .prologue-box {
+            background: var(--paper-card);
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 12px 12px 0;
+            padding: 30px 30px 26px;
+            margin: 0 0 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+        .prologue-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .prologue-box p {
+            font-size: 17px;
+            color: var(--ink);
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+        .prologue-box p:last-of-type { margin-bottom: 0; }
+        .prologue-box .prologue-open strong { color: var(--navy); }
+        .prologue-box .prologue-but {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            line-height: 1.3;
+            color: var(--red-accent);
+            margin: 20px 0 14px;
+            letter-spacing: -0.01em;
+        }
+        .prologue-sign {
+            margin-top: 20px;
+            text-align: right;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .14em;
+            color: var(--ink-soft);
+        }
 
-  /* macro pair */
-  .macro{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-  .macro figure img{border-radius:14px;aspect-ratio:3/2;object-fit:cover;width:100%;box-shadow:var(--shadow)}
-  .macro button.ph{border:none;padding:0;display:block;width:100%;background:none;border-radius:14px}
+        /* Pillar Cards */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 26px 0 36px;
+        }
+        .pillar-grid.two { grid-template-columns: repeat(2, 1fr); }
+        @media(max-width:720px) { .pillar-grid, .pillar-grid.two { grid-template-columns: 1fr; } }
+        .pillar-card {
+            background: #ffffff;
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .pillar-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            color: var(--red-accent);
+            line-height: 1;
+        }
+        .pillar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.45;
+        }
+        .pillar-desc {
+            font-size: 14px;
+            color: var(--ink-mid);
+            line-height: 1.8;
+            margin: 0;
+        }
+        .pillar-tag {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--red-accent);
+            background: var(--red-soft);
+            border-radius: 999px;
+            padding: 3px 12px;
+        }
 
-  /* finished fly */
-  .fly-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:6px}
-  .fly{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-  .fly button.ph{border:none;padding:0;display:block;width:100%;background:none}
-  .fly img{width:100%;aspect-ratio:4/3.1;object-fit:cover;object-position:50% 68%}
-  .fly .body{padding:16px 18px 18px}
-  .fly .role{font-size:12.5px;font-weight:800;letter-spacing:.05em}
-  .fly.old .role{color:var(--steel)} .fly.new .role{color:var(--copper)}
-  .fly h3{margin:3px 0 2px;font-size:17px}
-  .fly .w{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:600;line-height:1.25}
-  .fly .w small{font-size:16px;color:var(--ink2)}
-  .fly p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
-  .vs{display:grid;place-items:center;text-align:center;padding:0 2px}
-  .vs .arrow{font-size:26px;color:var(--orange);font-weight:800}
-  .vs .diff{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:21px;color:var(--orange);line-height:1.35}
-  .vs .diff small{display:block;font-family:inherit;font-size:12.5px;color:var(--ink2);font-weight:500}
-  .breakdown{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px;box-shadow:var(--shadow)}
-  .breakdown .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px;flex-wrap:wrap}
-  .breakdown .row:last-child{border-bottom:none}
-  .breakdown .row .v{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
-  .breakdown .row span:first-child{color:var(--ink2)}
-  .breakdown .row span:first-child b{color:var(--ink)}
+        /* Spec Table */
+        .spec-table-wrap { overflow-x: auto; margin: 26px 0 14px; border-radius: 8px; border: 1px solid var(--rule); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+        .spec-table th {
+            background: var(--navy);
+            color: rgba(255,255,255,0.88);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            font-weight: 500;
+            padding: 12px 16px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        .spec-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--rule);
+            color: var(--ink-mid);
+            line-height: 1.6;
+        }
+        .spec-table tr:last-child td { border-bottom: none; }
+        .spec-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+        .spec-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+        .spec-table .val { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--ink); white-space: nowrap; }
+        .spec-table .hi { color: var(--red-accent); font-weight: 500; }
+        .table-note {
+            font-size: 13px;
+            color: var(--ink-soft);
+            line-height: 1.7;
+            margin: 0 0 26px;
+        }
 
-  /* prologue — the angler's own words */
-  .prologue{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px 40px 26px;margin-bottom:30px}
-  .prologue .plabel{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--copper);margin-bottom:14px}
-  .prologue .inner{max-width:38em;margin:0 auto}
-  .prologue p{font-size:clamp(17px,2.3vw,20px);line-height:1.9;margin:0 0 18px;max-width:none}
-  .prologue p:last-child{margin-bottom:0}
-  .prologue .open b{color:var(--copper)}
-  .prologue .key{font-weight:800;white-space:nowrap}
-  .prologue .but{font-size:clamp(24px,3.6vw,32px);font-weight:800;color:var(--orange);line-height:1.3;margin:24px 0 12px;letter-spacing:-.01em}
-  .prologue .sign{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;color:var(--ink2);text-align:right}
+        /* Pull Quote */
+        .pull-quote {
+            position: relative;
+            border-left: 4px solid var(--red-accent);
+            background: #ffffff;
+            border-radius: 0 10px 10px 0;
+            padding: 26px 28px 24px 30px;
+            margin: 28px 0 32px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            overflow: hidden;
+        }
+        .pull-quote::before {
+            content: '\201C';
+            font-family: 'DM Serif Display', serif;
+            font-size: 5.5rem;
+            line-height: .7;
+            color: rgba(24,35,60,0.07);
+            position: absolute;
+            top: 20px;
+            left: 14px;
+            pointer-events: none;
+        }
+        .pull-quote p {
+            position: relative;
+            margin: 0;
+            font-size: clamp(17px, 2.4vw, 20px);
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.8;
+            letter-spacing: -0.01em;
+        }
+        .pull-quote cite {
+            display: block;
+            margin-top: 12px;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            font-style: normal;
+        }
 
-  /* story quote */
-  .story{margin:6px 0 20px;padding:18px 22px;border-left:4px solid var(--copper);background:var(--paper);border-radius:0 14px 14px 0;max-width:46em}
-  .story p{margin:0;font-size:17px;line-height:1.8;color:var(--ink)}
+        /* Note Box (metaphors) */
+        .note-box {
+            background: #ffffff;
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 10px 10px 0;
+            padding: 22px 26px;
+            margin: 24px 0 34px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .note-box-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 14px;
+        }
+        .note-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            font-size: 15px;
+            color: var(--ink-mid);
+            line-height: 1.7;
+        }
+        .note-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ebe6da;
+        }
+        .note-list li:last-child { border-bottom: none; padding-bottom: 0; }
+        .note-list .emoji { font-size: 19px; flex-shrink: 0; }
+        .note-list strong { color: var(--ink); font-weight: 700; min-width: 104px; display: inline-block; }
+        .note-list span.desc { color: var(--ink-mid); }
 
-  /* 0.063g metaphors */
-  .metas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
-  .meta-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 14px 18px;box-shadow:var(--shadow);text-align:center}
-  .meta-card .emoji{font-size:34px;line-height:1}
-  .meta-card h3{margin:10px 0 3px;font-size:15.5px}
-  .meta-card p{margin:0 auto;font-size:14px;color:var(--ink2);max-width:12em}
+        /* Callout */
+        .callout {
+            background: #ffffff;
+            border-left: 4px solid var(--red-accent);
+            border-radius: 0 8px 8px 0;
+            padding: 22px 26px;
+            margin: 32px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .callout-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--red-accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .callout h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 12px;
+            line-height: 1.45;
+        }
+        .callout p {
+            font-size: 15px;
+            color: var(--ink-mid);
+            line-height: 1.9;
+            margin: 0 0 14px;
+        }
+        .callout p:last-child { margin-bottom: 0; }
 
-  /* cross-check */
-  .ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
-  .ask .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:700}
-  .ask .chip i{font-style:normal;font-size:15px}
-  .ask .arrow{color:var(--orange);font-weight:800;font-size:18px}
-  .ask .ans{padding:8px 14px;border-radius:999px;background:var(--orange-bg);color:var(--orange);font-weight:800;font-size:14px}
+        /* V1 archive box */
+        .v1-box {
+            background: #ffffff;
+            border: 1px dashed var(--gold);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin: 30px 0 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .v1-box-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .v1-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 4px;
+            line-height: 1.45;
+        }
+        .v1-box p {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            line-height: 1.7;
+            margin: 0;
+        }
+        .v1-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background-color .2s;
+        }
+        .v1-link:hover { background: var(--red-accent); }
 
-  /* insight */
-  .insight{background:var(--steel-bg);border-radius:16px;padding:24px 26px;margin-top:22px}
-  .insight .k{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--steel)}
-  .insight h3{margin:6px 0 10px;font-size:clamp(19px,2.8vw,24px);font-weight:800;line-height:1.4}
-  .insight p{margin:0 0 8px;font-size:15.5px;color:var(--ink2);max-width:46em}
-  .insight p:last-child{margin-bottom:0}
-  .insight b{color:var(--ink)}
+        /* Epilogue */
+        .epilogue-box {
+            background: linear-gradient(135deg, #1d2b44 0%, #18233c 60%, #241b3d 100%);
+            border-radius: 14px;
+            padding: 36px 34px 32px;
+            color: #e8edf5;
+            margin: 6px 0 8px;
+            box-shadow: 0 10px 30px rgba(24,35,60,0.18);
+        }
+        .epilogue-box .en {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #e3b765;
+            font-weight: 500;
+        }
+        .epilogue-box blockquote {
+            margin: 18px 0 22px;
+            padding-left: 18px;
+            border-left: 3px solid #e3b765;
+        }
+        .epilogue-box blockquote p {
+            margin: 0 0 6px;
+            font-size: clamp(17px, 2.5vw, 21px);
+            line-height: 1.8;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .epilogue-box blockquote p:last-child { margin-bottom: 0; }
+        .epilogue-box .closing {
+            margin: 0 0 14px;
+            font-size: 15.5px;
+            line-height: 1.9;
+            color: #c2ccdc;
+        }
+        .epilogue-box .closing:last-child { margin-bottom: 0; }
 
-  /* realistic uses */
-  .uses{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-  .use{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--copper);border-radius:14px;padding:22px 22px 20px;box-shadow:var(--shadow)}
-  .use:nth-child(2){border-top-color:var(--steel)}
-  .use .no{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--copper);letter-spacing:.08em}
-  .use:nth-child(2) .no{color:var(--steel)}
-  .use h3{margin:6px 0 8px;font-size:19px;line-height:1.42}
-  .use p{margin:0;font-size:15px;color:var(--ink2)}
-  .use .tagline{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;color:var(--orange);background:var(--orange-bg);border-radius:999px;padding:4px 12px}
+        /* Related box */
+        .related-box {
+            background: #ffffff;
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-top: 44px;
+        }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 18px;
+            margin-top: 14px;
+        }
+        @media(max-width:640px) { .related-grid { grid-template-columns: 1fr; } }
+        .related-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: #faf8f5;
+            border: 1px solid #ede8de;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: border-color .2s, background-color .2s;
+        }
+        .related-link:hover {
+            border-color: var(--red-accent);
+            background: var(--red-soft);
+        }
 
-  /* epilogue */
-  .verdict{
-    margin-top:6px;border-radius:16px;padding:30px 30px 28px;color:#f2f5f3;
-    background:linear-gradient(135deg,#1d2b38,#2c2145 130%);
-  }
-  .verdict .en{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.1em;color:#f0a35e;font-weight:600}
-  .verdict .quote{margin:16px 0 18px;padding-left:16px;border-left:3px solid #f0a35e;max-width:44em}
-  .verdict .quote p{margin:0 0 6px;font-size:clamp(17px,2.4vw,20px);line-height:1.75;color:#f2f5f3;font-weight:600}
-  .verdict .quote p:last-child{margin-bottom:0}
-  .verdict p{color:#c3cfd8;margin:0 0 8px;font-size:15.5px;max-width:44em}
-  .verdict p:last-child{margin-bottom:0}
-  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+        /* Author footer */
+        .author-box {
+            border-top: 2px solid var(--rule);
+            margin-top: 56px;
+            padding-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .author-info { display: flex; align-items: center; gap: 16px; }
+        .author-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+            border: 2px solid var(--red-accent);
+            flex-shrink: 0;
+        }
+        .author-meta h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0; }
+        .author-meta p {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--ink-soft);
+            margin: 0;
+            line-height: 1.6;
+        }
 
-  /* lightbox */
-  .lightbox{position:fixed;inset:0;background:rgba(8,12,16,.92);display:none;place-items:center;z-index:50;padding:20px}
-  .lightbox.open{display:grid}
-  .lightbox img{max-height:84vh;max-width:100%;border-radius:10px}
-  .lightbox .cap{color:#dbe4ea;text-align:center;margin-top:12px;font-size:14.5px}
-  .lightbox .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:19px}
+        /* Hub nav footer */
+        .hubnav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 40px;
+            padding-top: 22px;
+            border-top: 1px solid var(--rule);
+        }
+        .hubnav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 16px;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: #ffffff;
+            color: var(--navy);
+            text-decoration: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: border-color .2s, color .2s;
+        }
+        .hubnav a:hover { border-color: var(--red-accent); color: var(--red-accent); }
+        .page-foot {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--ink-soft);
+        }
+        .page-foot .mono { font-size: 11px; letter-spacing: .08em; }
 
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr;gap:24px;padding-top:28px}
-    .why{grid-template-columns:1fr}
-    .diagram{max-width:420px}
-    .findings{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr 1fr}
-    .fly-grid{grid-template-columns:1fr}
-    .vs{padding:2px 0}
-    .vs .arrow{transform:rotate(90deg)}
-    .bar-row{grid-template-columns:118px 1fr 82px;gap:10px}
-    .bar-row .name{font-size:13.5px}
-    .bar-row .num{font-size:16px}
-    .macro{grid-template-columns:1fr}
-    .metas{grid-template-columns:1fr 1fr}
-    .uses{grid-template-columns:1fr}
-    .prologue{padding:24px 20px 22px}
-    .chart{padding:18px 16px 14px}
-    .verdict{padding:24px 20px}
-    .strip .arch{margin-left:0}
-  }
-</style>
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(14,21,38,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #lightbox.open { display: flex; }
+        #lightbox img {
+            max-width: 92vw;
+            max-height: 86vh;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+        }
+        #lightbox-close {
+            position: fixed; top: 16px; right: 20px;
+            background: none; border: none;
+            color: #fff; font-size: 34px;
+            cursor: pointer; opacity: .75;
+            transition: opacity .2s;
+            min-width: 44px; min-height: 44px;
+            line-height: 1;
+        }
+        #lightbox-close:hover { opacity: 1; }
+
+        @media(max-width:640px) {
+            .hero { padding: 72px 20px 76px; }
+            .content-wrap { padding: 36px 18px 64px; }
+            .spec-box { padding: 22px 20px; }
+            .prologue-box { padding: 24px 20px 22px; }
+            .prologue-box p { font-size: 16px; }
+            .pull-quote { padding: 22px 18px 20px 22px; }
+            .note-box, .callout { padding: 20px 18px; }
+            .epilogue-box { padding: 28px 20px 26px; }
+            .v1-box { padding: 20px 18px; }
+            .v1-link { width: 100%; justify-content: center; }
+            .top-strip { padding: 12px 18px; }
+            .note-list strong { min-width: 88px; }
+        }
+    </style>
+<script data-goatcounter="https://caddis-gr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="wrap">
 
-  <nav class="hubnav" aria-label="허브 이동">
-    <a href="./">← Research</a>
-    <a class="home" href="../">CADDIS-GR LAB 홈</a>
-  </nav>
-
-  <div class="strip">
-    <span class="tag">LAB ORIGINAL</span>
-    <span><b>2026.12.25</b> 실측 · <b>2026.12.28</b> 재검증</span>
-    <span>저울 <b>Riwonas · d=0.001g</b></span>
-    <span>비드 <b>4종</b> · 완성 플라이 <b>2종</b></span>
-    <a class="arch" href="stainless-slotted-bead-weights-v1.html">초판 기록(12/25) 보기 →</a>
-  </div>
-
-  <header class="hero">
-    <div>
-      <h1>0.096g과 0.159g,<br /><span class="q">빗나간 화살</span>, 그리고 저울이 남긴 것</h1>
-      <p class="lead">
-        지그훅에 쓸 수 있는 브라스급 무게의 슬로티드 비드에 대한 기대,
-        저울 실측, 그리고 그 뒤에 찾아온 반전의 기록입니다.
-      </p>
-      <div class="lcd-row">
-        <div class="lcd">
-          <div class="who">스테인리스 코퍼 · 완성 플라이</div>
-          <div class="val">0.096<small>g</small></div>
-          <div class="sub">비드 0.034g · 슬로티드</div>
+    <!-- Top Navigation Strip -->
+    <div class="top-strip">
+        <div class="top-strip-inner">
+            <a href="./">← CADDIS-GR LAB · RESEARCH</a>
+            <span class="strip-tag">FULLING MILL · BEAD REVIEW</span>
         </div>
-        <div class="lcd">
-          <div class="who">텅스텐 · 완성 플라이</div>
-          <div class="val">0.159<small>g</small></div>
-          <div class="sub">비드 0.075g · 슬로티드</div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">
+                <span class="mono">CADDIS-GR LAB REVIEW · 2026.12.25 실측 · 12.28 재검증</span>
+            </div>
+            <h1>0.096g과 0.159g — <em>빗나간 화살</em>,<br>그리고 저울이 남긴 것</h1>
+            <p class="hero-sub">
+                Fulling Mill Slotted Bead Stainless Steel · Copper / Fluorescent Orange · 2.5mm (3/32")<br>
+                지그훅에 쓸 수 있는 브라스급 무게의 슬로티드 비드에 대한 기대, Riwonas 0.001g 저울 실측, 그리고 그 뒤에 찾아온 반전의 기록.
+            </p>
+            <div class="hero-meta">
+                <span>📅 2026.12.25 실측 · 12.28 재검증</span><span class="sep">|</span>
+                <span>⚖️ Riwonas · d=0.001g</span><span class="sep">|</span>
+                <span>🎣 한터 5m · 미니버거</span>
+            </div>
         </div>
-      </div>
-      <p class="hero-note">같은 패턴, 같은 지그훅. 완성된 플라이 두 개의 무게 차이는 <b>0.063g</b>.
-      이 작은 차이에 기대를 걸었던 이야기가 저울과 몇 번의 질문을 거치며 어디로 흘러갔는지,
-      천천히 따라가 봅니다.</p>
-    </div>
-    <figure>
-      <img src="../assets/images/stainless-slotted-bead-weights/ssb-01-fm-package.jpg" alt="Fulling Mill 슬로티드 스테인리스 비드 코퍼와 형광 오렌지 패키지" />
-      <figcaption><b>Fulling Mill Slotted Bead Stainless Steel</b> — Copper / Fluorescent Orange,
-      2.5mm (3/32"), 25개입. 영국에서 약 2주 걸려 도착했습니다.</figcaption>
-    </figure>
-  </header>
+    </header>
 
-  <!-- 01 WHY -->
-  <section>
-    <div class="chap"><span class="no">CHAPTER 01</span><h2>왜 샀는가</h2><span class="en">WHY STAINLESS</span></div>
-    <div class="prologue" aria-label="비드 이야기, 서사">
-      <div class="plabel mono">PROLOGUE · THE STORY</div>
-      <div class="inner">
-        <p class="open">요즘 나의 낚시는 <b>아주 천천히 떨어트리는 데</b> 포커스가 맞춰져 있다.
-        <span class="key">작고, 가볍게…</span></p>
-        <p>그래서 주로 브라스 비드를 사용하고 있는데…<br />
-        비드에 슬롯티드의 형태는 텅스텐 비드만 있고 브라스엔 없다.
-        어떤 기술적인 문제가 있는지는 모르겠지만…</p>
-        <p class="but">그런데!</p>
-        <p>이번엔 FullingMill에서 스텐레스 재질로 슬롯티드 비드가 런칭되었고…
-        가뭄에 단비처럼 냅다 주문을 넣었다는…</p>
-        <div class="sign">CADDIS-GR</div>
-      </div>
-    </div>
-    <div class="why">
-      <div class="steps">
-        <div class="step">
-          <div class="n">1</div>
-          <div>
-            <h3>싱킹라인이 끌어내리는데, 플라이만은 천천히</h3>
-            <p>한터 수심은 약 5m. 풀싱킹라인 운용에서는 라인이 플라이를 바닥 쪽으로 끌고 갑니다.
-            그런데도 플라이만큼은 조금 더 천천히, 조금 더 부드럽게 떨어지길 바라는 마음이 있었습니다.</p>
-          </div>
+    <main class="content-wrap">
+
+        <!-- Product at a glance -->
+        <section class="spec-box">
+            <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
+                <h3 class="mono" style="font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--navy); font-weight: 700; margin: 0;">
+                    PRODUCT AT A GLANCE
+                </h3>
+                <span class="mono" style="font-size: 11px; color: var(--red-accent); font-weight: 500;">
+                    BEAD REVIEW · 2026.12
+                </span>
+            </div>
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Product</span>
+                    <span class="spec-value">Fulling Mill Slotted Bead Stainless Steel</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Size / Pack</span>
+                    <span class="spec-value">2.5mm (3/32") · 25개입</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Colors</span>
+                    <span class="spec-value">Copper / Fluorescent Orange</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Type</span>
+                    <span class="spec-value">슬로티드(일자 홈) · 스테인리스 스틸</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Measured · 1 Bead</span>
+                    <span class="spec-value">Copper 0.034g · Orange 0.043g</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Reference · Same Scale</span>
+                    <span class="spec-value">브라스 0.033g · 텅스텐 0.075g</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Scale</span>
+                    <span class="spec-value">Riwonas 전자저울 · d = 0.001g (MAX 200g)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Order / Arrival</span>
+                    <span class="spec-value">Fulling Mill UK 직주문 · 약 2주 후 도착</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Package Photo -->
+        <div class="photo-card" style="margin-top: 0;">
+            <img src="../assets/images/stainless-slotted-bead-weights/ssb-01-fm-package.jpg" alt="Fulling Mill 슬로티드 스테인리스 비드 코퍼와 형광 오렌지 패키지" style="max-height: 78vh; object-fit: contain; background: #f2efe7;" onclick="openLb(this.src)" loading="eager">
+            <div class="photo-caption">
+                <span><strong>Fulling Mill Slotted Bead Stainless Steel</strong> — Copper / Fluorescent Orange, 2.5mm (3/32"), 25개입. 영국에서 약 2주 걸려 도착했습니다.</span>
+                <span class="tag">PACKAGE</span>
+            </div>
         </div>
-        <div class="step">
-          <div class="n">2</div>
-          <div>
-            <h3>지그훅에 맞는 슬로티드 브라스가 없다</h3>
-            <p>가벼운 브라스 비드는 구멍이 일자인 경우가 많아 지그훅의 꺾인 샹크를 지나기 어렵습니다.
-            지금까지는 브라스 비드를 뒤집어 끼우는 편법으로 버텨 왔습니다.</p>
-          </div>
+
+        <!-- Prologue -->
+        <section>
+            <h2 class="section-title">아주 천천히 떨어트리는 낚시</h2>
+            <div class="prologue-box">
+                <div class="prologue-label">PROLOGUE · 낚시대장의 말</div>
+                <p class="prologue-open">요즘 나의 낚시는 <strong>아주 천천히 떨어트리는 데</strong> 포커스가 맞춰져 있다. 작고, 가볍게…</p>
+                <p>그래서 주로 브라스 비드를 사용하고 있는데…<br>
+                비드에 슬롯티드의 형태는 텅스텐 비드만 있고 브라스엔 없다. 어떤 기술적인 문제가 있는지는 모르겠지만…</p>
+                <p class="prologue-but">그런데!</p>
+                <p>이번엔 FullingMill에서 스텐레스 재질로 슬롯티드 비드가 런칭되었고… 가뭄에 단비처럼 냅다 주문을 넣었다는…</p>
+                <div class="prologue-sign">CADDIS-GR</div>
+            </div>
+            <p>이 리뷰는 그렇게 주문한 비드가 저울 위에서 어떤 숫자로 돌아왔는지, 그리고 그 숫자가 어떤 반전을 데려왔는지에 대한 기록이다.</p>
+        </section>
+
+        <!-- Why -->
+        <section>
+            <h2 class="section-title">왜 샀는가 — 지그훅에 맞는 슬로티드 브라스가 없어서</h2>
+            <p>
+                요즘의 낚시는 표층에서 수중으로, 아주 천천히 떨어트리는 데 포커스가 맞춰져 있다. 그래서 주력은 브라스 비드. 무게가 가벼워 느린 낙하를 만들어 주지만, 슬롯티드 형태는 텅스텐 비드에만 있고 브라스에는 없다.
+            </p>
+            <p>
+                가벼운 브라스 비드는 구멍이 일자인 경우가 많아 지그훅의 꺾인 샹크를 지나가기 어렵다. 지금까지는 브라스 비드를 뒤집어 끼우는 편법으로 버텨 왔다. 그런데 마침 Fulling Mill에서 스테인리스 재질의 슬로티드 비드를 새로 런칭했다는 소식이 들어왔다.
+            </p>
+
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <span class="pillar-num">01</span>
+                    <h3 class="pillar-title">싱킹라인이 끌어내리는데, 플라이만은 천천히</h3>
+                    <p class="pillar-desc">
+                        한터 수심은 약 5m. 풀싱킹라인 운용에서는 라인이 플라이를 바닥 쪽으로 끌고 간다. 그런데도 플라이만큼은 조금 더 천천히, 조금 더 부드럽게 떨어지길 바라는 마음이 있었다.
+                    </p>
+                </div>
+                <div class="pillar-card">
+                    <span class="pillar-num">02</span>
+                    <h3 class="pillar-title">지그훅에 맞는 슬로티드 브라스가 없다</h3>
+                    <p class="pillar-desc">
+                        지그훅의 꺾인 샹크를 그대로 지나갈 슬로티드 브라스. 찾아도 없고, 있더라도 일자 구멍이라 브라스 비드를 뒤집어 끼우는 편법이 전부였다.
+                    </p>
+                </div>
+                <div class="pillar-card">
+                    <span class="pillar-num">03</span>
+                    <h3 class="pillar-title">마침 Fulling Mill이 스테인리스를 런칭했다</h3>
+                    <p class="pillar-desc">
+                        브라스에 가까운 무게에, 지그훅이 지나갈 슬롯까지. 좀처럼 없던 조합이라 반가운 마음에 영국에서 주문했고, 도착까지는 약 2주가 걸렸다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="micro-caption">MACRO · 슬로티드 홈이 지나가는 자리</div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="../assets/images/stainless-slotted-bead-weights/ssb-06-copper-macro.jpg" alt="코퍼 2.5mm 스테인리스 슬로티드 비드 확대 사진" onclick="openLb(this.src)" loading="lazy">
+                    <div class="gallery-info"><b>코퍼 2.5mm.</b> 지그훅 샹크가 지나가는 슬로티드 홈이 또렷하다.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../assets/images/stainless-slotted-bead-weights/ssb-07-orange-macro.jpg" alt="형광 오렌지 2.5mm 스테인리스 슬로티드 비드 확대 사진" onclick="openLb(this.src)" loading="lazy">
+                    <div class="gallery-info"><b>형광 오렌지 2.5mm.</b> 도장이 입혀진 만큼, 숫자에서도 9mg이 더해진다.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- On the scale -->
+        <section>
+            <h2 class="section-title">저울 위에 올려보니 — 0.033g에서 0.075g까지</h2>
+            <p>
+                12월 25일, 비드 한 알씩 같은 저울에 올렸다. Riwonas 전자저울, 최소 눈금 0.001g(1mg). 기준으로 삼은 것은 기존에 쓰던 브라스 비드와 텅스텐 비드였다. 12월 28일 다시 올려봐도 숫자는 그대로였다.
+            </p>
+
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead>
+                        <tr><th>비드</th><th>규격</th><th>실측 (1개)</th><th>메모</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>브라스 비드</td>
+                            <td>기존 사용 · 일자 구멍</td>
+                            <td class="val">0.033g <span style="color:var(--ink-soft)">(33mg)</span></td>
+                            <td>비교 기준</td>
+                        </tr>
+                        <tr>
+                            <td>스테인리스 코퍼</td>
+                            <td>Fulling Mill 2.5mm · 슬로티드</td>
+                            <td class="val hi">0.034g (34mg)</td>
+                            <td>브라스와 1mg 차이</td>
+                        </tr>
+                        <tr>
+                            <td>스테인리스 형광 오렌지</td>
+                            <td>Fulling Mill 2.5mm · 슬로티드 · 도장</td>
+                            <td class="val hi">0.043g (43mg)</td>
+                            <td>코퍼보다 +9mg</td>
+                        </tr>
+                        <tr>
+                            <td>텅스텐 비드</td>
+                            <td>기존 사용 · 슬로티드</td>
+                            <td class="val">0.075g <span style="color:var(--ink-soft)">(75mg)</span></td>
+                            <td>비교 기준</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">※ 브라스·텅스텐은 기존에 쓰던 비드로, 이번 기록에 규격은 남기지 않았다. 각 비드는 1개씩 측정한 값이다.</p>
+
+            <p>
+                숫자를 나란히 놓고 보면 세 가지가 먼저 눈에 들어온다. 코퍼 34mg, 브라스 33mg — <strong>1mg 저울의 한 눈금 차이</strong>이니, 기대했던 "브라스급 무게의 슬로티드 비드"가 숫자로 확인된 셈이다.
+            </p>
+            <p>
+                같은 2.5mm인데 형광 오렌지는 43mg으로 코퍼보다 9mg이 더 나간다. 도장이 만드는 차이다. 색을 고르는 일이 곧 무게를 고르는 일이 될 수도 있겠다. 그리고 텅스텐 75mg과 비교하면 34mg은 두 배가 넘는 격차, 기존의 절반 이하 수준이다. 다만 이 비율이 물속에서도 그대로 체감될지는 조금 다른 문제였다.
+            </p>
+
+            <div class="micro-caption">ON THE SCALE · 스테인리스 비드 한 알씩</div>
+            <div class="gallery-grid">
+                <div class="gallery-item tall">
+                    <img src="../assets/images/stainless-slotted-bead-weights/ssb-03-stainless-copper-scale.jpg" alt="저울 위 스테인리스 코퍼 비드, 표시 0.034g" onclick="openLb(this.src)" loading="lazy">
+                    <div class="gallery-info"><b>스테인리스 코퍼 2.5mm</b><br>슬로티드 · <span class="num">0.034g</span></div>
+                </div>
+                <div class="gallery-item tall">
+                    <img src="../assets/images/stainless-slotted-bead-weights/ssb-04-stainless-orange-scale.jpg" alt="저울 위 스테인리스 형광 오렌지 비드, 표시 0.043g" onclick="openLb(this.src)" loading="lazy">
+                    <div class="gallery-info"><b>스테인리스 형광 오렌지 2.5mm</b><br>슬로티드 · 도장 · <span class="num">0.043g</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finished fly -->
+        <section>
+            <h2 class="section-title">완성 플라이 — 0.159g과 0.096g</h2>
+            <p>
+                퍼플 마라부 미니버거. 기존 텅스텐 비드 버전과 새 스테인리스 코퍼 버전을 같은 저울에 올렸다. 같은 패턴, 같은 지그훅이다.
+            </p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item tall">
+                    <img src="../assets/images/stainless-slotted-bead-weights/ssb-08-tungsten-minibugger-scale.jpg" alt="저울 위 텅스텐 비드 미니버거, 표시 0.159g" onclick="openLb(this.src)" loading="lazy">
+                    <div class="gallery-info"><b>기존 · 텅스텐 비드</b><br>미니버거 (퍼플 마라부) · <span class="num">0.159g</span></div>
+                </div>
+                <div class="gallery-item tall">
+                    <img src="../assets/images/stainless-slotted-bead-weights/ssb-09-stainless-minibugger-scale.jpg" alt="저울 위 스테인리스 코퍼 비드 미니버거, 표시 0.096g" onclick="openLb(this.src)" loading="lazy">
+                    <div class="gallery-info"><b>신규 · 스테인리스 코퍼 2.5mm</b><br>미니버거 (퍼플 마라부) · <span class="num">0.096g</span></div>
+                </div>
+            </div>
+
+            <p>
+                기존 텅스텐 미니버거는 <strong>159mg</strong>, 스테인리스 코퍼 미니버거는 <strong>96mg</strong>. 차이는 <strong>63mg</strong>, 기존의 60% 수준이다.
+            </p>
+            <p>
+                무게가 어디서 갈렸는지 풀어 보면 이렇다. 비드 교체로 줄어든 무게가 75mg → 34mg으로 −41mg. 훅과 재료의 차이는 84mg → 62mg으로 계산상 −22mg. 합치면 완성 플라이의 63mg 차이다. 이쪽은 재료도 조금 가볍게 묶였다.
+            </p>
+            <p>
+                같은 패턴, 같은 실루엣인데 무게는 6할 수준. 숫자만 보면 꽤 그럴듯한 차이였고, 그래서 주말 내내 기대를 걸게 된 것이다.
+            </p>
+
+            <div class="v1-box">
+                <div>
+                    <div class="v1-box-label">EARLIER VERSION · V1</div>
+                    <h3>12/25 초판 — 비드 4종 저울 사진과 5m 침하 시뮬레이터</h3>
+                    <p>상세 실측 차트, 비드 4종의 저울 사진 9장, 5m 침하 시뮬레이터가 담긴 초판 원문은 그대로 보존해 두었다.</p>
+                </div>
+                <a class="v1-link" href="stainless-slotted-bead-weights-v1.html">v1 초판(12/25 실측 및 시뮬레이터) 보기 →</a>
+            </div>
+        </section>
+
+        <!-- The turn -->
+        <section>
+            <h2 class="section-title">그런데, 그런데 말입니다</h2>
+
+            <div class="pull-quote">
+                <p>주말 내내 슬로티드 스테인리스 비드를 장착한 플라이를 묶어대며, 내심 잔뜩 기대를 해 봤는데… 그런데 그런데 말입니다. 0.063g(63mg) 이 정도 수치로 의미가 있으려나…? 단위가 너무 작단 말이지…</p>
+                <cite>CADDIS-GR · 낚시대장</cite>
+            </div>
+
+            <p>
+                0.063g. 완성 플라이 두 개를 놓고 봐도 겨우 63mg 차이다. 머리로는 알겠는데 곱씹을수록 감이 오지 않았다. 그래서 손에 잡히는 것들에 빗대어 봤다.
+            </p>
+
+            <div class="note-box">
+                <div class="note-box-title">0.063g은 어느 정도일까</div>
+                <ul class="note-list">
+                    <li><span class="emoji">🍚</span><strong>쌀알</strong><span class="desc">세 톨쯤 되는 무게</span></li>
+                    <li><span class="emoji">💧</span><strong>물방울</strong><span class="desc">한 방울 남짓</span></li>
+                    <li><span class="emoji">☕</span><strong>커피 원두</strong><span class="desc">볶은 원두 반 알</span></li>
+                    <li><span class="emoji">📎</span><strong>스테이플러 심</strong><span class="desc">두 개</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Cross check -->
+        <section>
+            <h2 class="section-title">피클에 묻고, 제미나이에 묻고, 클로드에 묻고</h2>
+            <p>
+                혼자 판단하기에는 숫자가 너무 작았고, 반대로 그 숫자에 기대고 싶은 마음은 컸다. 그래서 이리저리 물어봤다. 같은 질문을, 여러 곳에.
+            </p>
+
+            <div class="pull-quote">
+                <p>피클에 묻고, 제미나이에 묻고, 클로드에 묻고… 그리고 그제서야 현답을 얻게 되었다는…</p>
+                <cite>CADDIS-GR · 낚시대장</cite>
+            </div>
+
+            <p>
+                돌아온 이야기는 대체로 같은 방향이었다. 플라이가 물속에서 혼자 떨어지는 게 아니라는 것.
+            </p>
+
+            <div class="callout">
+                <div class="callout-title">THE ANSWER · 물속에서 플라이는 혼자 떨어지지 않는다</div>
+                <h3>라인과 같은 많은 변수에 묻힌다</h3>
+                <p>
+                    라인과 같은 많은 변수에 묻히고, 티펫의 저항에 수류와 바람, 털에 낀 기포까지 겹친다. 플라이의 무게는 그 여러 겹 가운데 한 겹일 가능성이 크다.
+                </p>
+                <p>
+                    해외 리뷰(<strong>Fischer's Flies</strong>)에서도 더 큰 3mm 비드조차 60cm 물속에서 5cm 남짓한 차이였다고 한다. 급등한 텅스텐 가격에 맞선 가성비 좋은 대안으로 소개하며, 침강 차이보다는 원가와 쓰임새에 무게를 둔 이야기였다.
+                </p>
+                <p>
+                    물론 낚시란 변수가 워낙 많아 단정 지을 순 없겠지만, 이 미세한 차이에 큰 운용 의미를 싣기엔 무리가 있어 보인다.
+                </p>
+            </div>
+        </section>
+
+        <!-- What is it for -->
+        <section>
+            <h2 class="section-title">그럼, 현실적인 용도는 무엇인가</h2>
+            <p>
+                기대가 빗나갔다고 이 비드가 쓸모없다는 뜻은 아니다. 자리를 바꿔 보면, 쓸 곳은 꽤 또렷하다.
+            </p>
+
+            <div class="pillar-grid two">
+                <div class="pillar-card">
+                    <span class="pillar-num">01</span>
+                    <h3 class="pillar-title">최근에 품귀현상을 빚고 있는 텅스텐 비드의 대체품</h3>
+                    <p class="pillar-desc">
+                        텅스텐 값이 오르고 물건도 귀해진 요즘, 지그훅에 그대로 지나가는 슬로티드 스테인리스는 꽤 반가운 자리다. 큰 무게를 앞세우기보다, 텅스텐이 비어 있는 칸을 채워 주는 쪽으로 쓰면 좋겠다.
+                    </p>
+                    <span class="pillar-tag">사실 결국 용도는 이것</span>
+                </div>
+                <div class="pillar-card">
+                    <span class="pillar-num">02</span>
+                    <h3 class="pillar-title">수면층에서 수중으로 가라앉는 플라이의 운영에 다소 도움</h3>
+                    <p class="pillar-desc">
+                        텅스텐보다 비중이 낮으니, 수면층에서 수중으로 가라앉는 플라이의 운영에 다소 도움이 되는 정도로 본다. 가볍게 시작해 천천히 내려보내고 싶을 때의 선택지.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Epilogue -->
+        <section>
+            <h2 class="section-title">에필로그 — 저울이 없었더라면</h2>
+            <div class="epilogue-box">
+                <div class="en">WHAT THE SCALE LEFT BEHIND</div>
+                <blockquote>
+                    <p>그 때문에 돈 들여 저울까지 샀는데… 저울이 없었더라면, 나는 빗나간 화살이 과녁을 꿰뚫었다고 생각하고 낚시하지 않았을까?</p>
+                    <p>물론 그렇다고 송어가 안 낚이는 건 아니겠지만…</p>
+                </blockquote>
+                <p class="closing">
+                    감이 아닌 숫자로 기준을 바로잡고, 착각 없이 다음 시즌을 맞이하게 된 것. 이번 저울이 남긴 가장 큰 수확이 아닐까 싶다.
+                </p>
+                <p class="closing">
+                    빗나간 화살이었더라도, 그 화살이 얼마나 빗나갔는지 알게 되었으니 — 다음 시즌의 첫 화살은 조금 더 정직해질 것을 기대해 본다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Related -->
+        <div class="related-box">
+            <div class="mono" style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--red-accent); font-weight: 600;">
+                CONNECTED HUB ARCHIVE
+            </div>
+            <div class="related-grid">
+                <a class="related-link" href="stainless-slotted-bead-weights-v1.html"><span>v1 초판(12/25 실측 및 시뮬레이터) 보기</span><span>↗</span></a>
+                <a class="related-link" href="./"><span>Research 아카이브</span><span>↗</span></a>
+                <a class="related-link" href="micro-nymphing.html"><span>Micro Nymphing</span><span>↗</span></a>
+                <a class="related-link" href="four-line-system.html"><span>Four-Line System</span><span>↗</span></a>
+                <a class="related-link" href="buzzer2-trajectory-simulation.html"><span>Buzzer 2 수중 궤적 시뮬레이터</span><span>↗</span></a>
+                <a class="related-link" href="../field-log/logs/2026-12-12-hanter.html"><span>한터지 조행기 (2026.12.12)</span><span>↗</span></a>
+            </div>
         </div>
-        <div class="step hot">
-          <div class="n">3</div>
-          <div>
-            <h3>마침 Fulling Mill이 스테인리스를 새로 런칭했다</h3>
-            <p>브라스에 가까운 무게에, 지그훅이 지나갈 슬롯까지. 좀처럼 없던 조합이라 반가운 마음에
-            영국에서 주문했습니다. 도착까지는 약 2주가 걸렸습니다.</p>
-          </div>
+
+        <!-- Author -->
+        <div class="author-box">
+            <div class="author-info">
+                <div class="author-avatar">C</div>
+                <div class="author-meta">
+                    <h4>낚시대장 · CADDIS-GR LAB</h4>
+                    <p>스틸워터 플라이낚시 연구소 · Stillwater Fly Fishing Laboratory</p>
+                </div>
+            </div>
+            <div class="mono" style="font-size: 12px; color: var(--red-accent);">
+                2026.12 · BEAD REVIEW
+            </div>
         </div>
-      </div>
-      <figure class="diagram">
-        <svg viewBox="0 0 320 300" role="img" aria-label="수심 5m 바닥 운용 개념도">
-          <rect x="8" y="34" width="304" height="222" rx="8" fill="var(--water)"/>
-          <path d="M8 256 Q 80 246 160 254 T 312 252 L312 292 L8 292 Z" fill="var(--mud)" opacity=".55"/>
-          <line x1="8" y1="34" x2="312" y2="34" stroke="var(--steel)" stroke-width="2"/>
-          <text x="16" y="26" font-size="12" fill="var(--ink2)" font-weight="700">수면</text>
-          <text x="252" y="284" font-size="12" fill="var(--ink2)" font-weight="700">바닥 · 약 5m</text>
-          <path d="M40 34 C 90 90, 150 190, 238 240" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linecap="round"/>
-          <text x="58" y="92" font-size="12.5" fill="var(--purple)" font-weight="700">싱킹라인</text>
-          <path d="M238 240 q 26 -6 44 -22" fill="none" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="4 4"/>
-          <circle cx="238" cy="240" r="8" fill="var(--copper)"/>
-          <path d="M230 244 q -18 4 -30 -4 q 14 -2 22 -10 q -2 10 8 14" fill="var(--purple)" opacity=".8"/>
-          <text x="196" y="228" font-size="12.5" fill="var(--ink)" font-weight="700">미니버거</text>
-          <path d="M296 40 L296 248" stroke="var(--ink2)" stroke-width="1.4" stroke-dasharray="3 4"/>
-          <text x="262" y="150" font-size="12" fill="var(--ink2)" font-weight="700">카운트다운</text>
-          <text x="262" y="167" font-size="12" fill="var(--ink2)" font-weight="700">약 30</text>
-        </svg>
-        <figcaption>캐스트 후 자연 낙하, 전 수층을 훑고 바닥을 스치며 상승하는 운용.
-        그 낙하 구간의 표정이 조금 달라지지 않을까, 하는 기대였습니다.</figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <!-- 02 ON THE SCALE -->
-  <section>
-    <div class="chap"><span class="no">CHAPTER 02</span><h2>저울 위에 올려보니</h2><span class="en">ON THE SCALE</span></div>
-    <div class="chart-head">
-      <p class="muted" style="margin:0">비드 1개씩, 같은 저울로 측정했습니다. 12/28에 다시 올려봐도 숫자는 그대로였습니다.</p>
-      <div class="unit-toggle" role="group" aria-label="단위 전환">
-        <button type="button" id="unitMg" aria-pressed="true">mg</button>
-        <button type="button" id="unitG" aria-pressed="false">g</button>
-      </div>
-    </div>
-    <div class="chart" id="chart">
-      <div class="bar-row">
-        <div class="name">브라스 비드<small>기존 사용 · 일자 구멍</small></div>
-        <div class="track"><div class="fill brass" style="width:44%"></div></div>
-        <div class="num" data-mg="33">33<small> mg</small></div>
-      </div>
-      <div class="bar-row">
-        <div class="name">스테인리스 코퍼<small>2.5mm · 슬로티드</small></div>
-        <div class="track"><div class="fill copper" style="width:45.3%"></div></div>
-        <div class="num" data-mg="34">34<small> mg</small></div>
-      </div>
-      <div class="bar-row">
-        <div class="name">스테인리스 형광 오렌지<small>2.5mm · 슬로티드 · 도장</small></div>
-        <div class="track"><div class="fill orange" style="width:57.3%"></div></div>
-        <div class="num" data-mg="43">43<small> mg</small></div>
-      </div>
-      <div class="bar-row">
-        <div class="name">텅스텐 비드<small>기존 사용 · 슬로티드</small></div>
-        <div class="track"><div class="fill tungsten" style="width:100%"></div></div>
-        <div class="num" data-mg="75">75<small> mg</small></div>
-      </div>
-      <div class="chart-foot">막대 길이는 텅스텐 75mg을 100으로 둔 비율입니다.
-      브라스·텅스텐은 기존에 쓰던 비드로, 이번 기록에 규격은 남기지 않았습니다.</div>
-    </div>
+        <!-- Hub Navigation -->
+        <nav class="hubnav" aria-label="허브 이동">
+            <a href="./">← RESEARCH</a>
+            <a href="../index.html">CADDIS-GR LAB 홈</a>
+        </nav>
 
-    <div class="findings">
-      <div class="finding c1">
-        <div class="big">+1mg</div>
-        <h3>브라스와 사실상 같은 무게</h3>
-        <p>코퍼 34mg, 브라스 33mg. 1mg 저울의 한 눈금 차이이니,
-        기대했던 "브라스급 무게의 슬로티드 비드"가 숫자로 확인된 셈입니다.</p>
-      </div>
-      <div class="finding c2">
-        <div class="big">+9mg</div>
-        <h3>도장이 만드는 차이</h3>
-        <p>같은 2.5mm인데 형광 오렌지는 43mg, 코퍼보다 9mg이 더 나갑니다.
-        색을 고르는 일이 곧 무게를 고르는 일이 될 수도 있겠습니다.</p>
-      </div>
-      <div class="finding c3">
-        <div class="big">×2.2</div>
-        <h3>텅스텐과의 격차</h3>
-        <p>75mg 대 34mg, 비율로 보면 두 배가 넘습니다.
-        다만 이 비율이 물속에서도 그대로 체감될지는 조금 다른 문제였습니다.</p>
-      </div>
-    </div>
-
-    <h3 class="subhead">저울 화면에 남은 네 가지 <span class="mono">4 BEADS</span></h3>
-    <div class="cards">
-      <div class="card">
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-02-brass-bead-scale.jpg" data-cap="브라스 비드 — 0.033g">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-02-brass-bead-scale.jpg" alt="저울 위 브라스 비드, 표시 0.033g" loading="lazy" />
-        </button>
-        <div class="body"><h3>브라스 비드</h3><div class="spec">기존 사용</div>
-        <div class="w">0.033<small> g</small></div></div>
-      </div>
-      <div class="card">
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-03-stainless-copper-scale.jpg" data-cap="스테인리스 코퍼 2.5mm — 0.034g">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-03-stainless-copper-scale.jpg" alt="저울 위 스테인리스 코퍼 비드, 표시 0.034g" loading="lazy" />
-        </button>
-        <div class="body"><h3>스테인리스 코퍼</h3><div class="spec">2.5mm · 슬로티드</div>
-        <div class="w">0.034<small> g</small></div></div>
-      </div>
-      <div class="card">
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-04-stainless-orange-scale.jpg" data-cap="스테인리스 형광 오렌지 2.5mm — 0.043g">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-04-stainless-orange-scale.jpg" alt="저울 위 스테인리스 형광 오렌지 비드, 표시 0.043g" loading="lazy" />
-        </button>
-        <div class="body"><h3>스테인리스 형광 오렌지</h3><div class="spec">2.5mm · 슬로티드</div>
-        <div class="w">0.043<small> g</small></div></div>
-      </div>
-      <div class="card">
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-05-tungsten-bead-scale.jpg" data-cap="텅스텐 비드 — 0.075g">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-05-tungsten-bead-scale.jpg" alt="저울 위 텅스텐 비드, 표시 0.075g" loading="lazy" />
-        </button>
-        <div class="body"><h3>텅스텐 비드</h3><div class="spec">기존 사용</div>
-        <div class="w">0.075<small> g</small></div></div>
-      </div>
-    </div>
-    <p class="hint">사진을 누르면 크게 볼 수 있습니다.</p>
-
-    <div class="macro">
-      <figure>
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-06-copper-macro.jpg" data-cap="코퍼 2.5mm — 슬로티드 홈이 보입니다">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-06-copper-macro.jpg" alt="코퍼 스테인리스 슬로티드 비드 확대 사진" loading="lazy" />
-        </button>
-        <figcaption><b>코퍼 2.5mm.</b> 지그훅 샹크가 지나가는 슬로티드 홈이 또렷합니다.</figcaption>
-      </figure>
-      <figure>
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-07-orange-macro.jpg" data-cap="형광 오렌지 2.5mm — 도장이 더해진 만큼 무겁습니다">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-07-orange-macro.jpg" alt="형광 오렌지 스테인리스 슬로티드 비드 확대 사진" loading="lazy" />
-        </button>
-        <figcaption><b>형광 오렌지 2.5mm.</b> 도장이 입혀진 만큼 9mg이 더해집니다.</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="subhead">완성 플라이에 올려보니 <span class="mono">FINISHED FLY</span></h3>
-    <p class="muted">퍼플 마라부 미니버거. 기존 텅스텐 버전과 새 스테인리스 코퍼 버전을 같은 저울에 올렸습니다.</p>
-    <div class="fly-grid">
-      <div class="fly old">
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-08-tungsten-minibugger-scale.jpg" data-cap="기존 텅스텐 미니버거 — 0.159g">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-08-tungsten-minibugger-scale.jpg" alt="저울 위 텅스텐 비드 미니버거, 표시 0.159g" loading="lazy" />
-        </button>
-        <div class="body">
-          <div class="role">기존 · 텅스텐 비드</div>
-          <h3>미니버거 (퍼플 마라부)</h3>
-          <div class="w">159<small> mg</small></div>
-          <p>비드 75mg을 빼면 훅과 재료가 84mg입니다.</p>
+        <div class="page-foot">
+            <span>CADDIS-GR LAB · Stillwater Fly Fishing Research Lab</span>
+            <span class="mono">2026.12.25 실측 · 2026.12.28 개정 · BEAD WEIGHT REVIEW</span>
         </div>
-      </div>
-      <div class="vs">
-        <div>
-          <div class="arrow">→</div>
-          <div class="diff">−63mg<small>기존의 60% 수준</small></div>
-        </div>
-      </div>
-      <div class="fly new">
-        <button type="button" class="ph" data-full="../assets/images/stainless-slotted-bead-weights/ssb-09-stainless-minibugger-scale.jpg" data-cap="새 스테인리스 코퍼 미니버거 — 0.096g">
-          <img src="../assets/images/stainless-slotted-bead-weights/ssb-09-stainless-minibugger-scale.jpg" alt="저울 위 스테인리스 코퍼 비드 미니버거, 표시 0.096g" loading="lazy" />
-        </button>
-        <div class="body">
-          <div class="role">신규 · 스테인리스 코퍼 2.5mm</div>
-          <h3>미니버거 (퍼플 마라부)</h3>
-          <div class="w">96<small> mg</small></div>
-          <p>비드 34mg을 빼면 훅과 재료가 62mg. 이쪽은 재료도 조금 가볍게 묶였습니다.</p>
-        </div>
-      </div>
-    </div>
-    <div class="breakdown">
-      <div class="row"><span><b>비드 교체로 줄어든 무게</b> · 75mg → 34mg</span><span class="v">−41mg</span></div>
-      <div class="row"><span><b>훅·재료 차이</b> · 84mg → 62mg (계산값)</span><span class="v">−22mg</span></div>
-      <div class="row"><span><b>완성 플라이 총 차이</b> · 159mg → 96mg</span><span class="v">−63mg · −40%</span></div>
-    </div>
-    <p class="muted" style="font-size:14.5px">같은 패턴, 같은 실루엣인데 무게는 6할 수준. 숫자만 보면 꽤 그럴듯한 차이였고,
-    그래서 주말 내내 기대를 걸게 된 것입니다.</p>
-  </section>
 
-  <!-- 03 THE TURN -->
-  <section>
-    <div class="chap"><span class="no">CHAPTER 03</span><h2>그런데, 그런데 말입니다</h2><span class="en">AND THEN…</span></div>
-    <blockquote class="story">
-      <p>주말 내내 슬로티드 스테인리스 비드를 장착한 플라이를 묶어대며, 내심 잔뜩 기대를 해 봤는데…
-      그런데 그런데 말입니다. 0.063g(63mg) 이 정도 수치로 의미가 있으려나…? 단위가 너무 작단 말이지…</p>
-    </blockquote>
-    <p class="muted">0.063g. 완성 플라이 두 개를 놓고 봐도 겨우 63mg 차이입니다. 머리로는 알겠는데
-    곱씹을수록 감이 오지 않았습니다. 그래서 손에 잡히는 것들에 빗대어 봤습니다.</p>
+    </main>
 
-    <h3 class="subhead">0.063g은 어느 정도일까 <span class="mono">WHAT IS 63mg</span></h3>
-    <div class="metas">
-      <div class="meta-card"><div class="emoji">🍚</div><h3>쌀알</h3><p>세 톨쯤 되는 무게</p></div>
-      <div class="meta-card"><div class="emoji">💧</div><h3>물방울</h3><p>한 방울 남짓</p></div>
-      <div class="meta-card"><div class="emoji">☕</div><h3>커피 원두</h3><p>볶은 원두 반 알</p></div>
-      <div class="meta-card"><div class="emoji">📎</div><h3>스테이플러 심</h3><p>두 개</p></div>
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLb()">
+        <button id="lightbox-close" onclick="closeLb()" aria-label="닫기">×</button>
+        <img id="lightbox-img" src="" alt="Enlarged view" onclick="event.stopPropagation()">
     </div>
 
-    <h3 class="subhead">피클에 묻고, 제미나이에 묻고, 클로드에 묻고 <span class="mono">CROSS-CHECK</span></h3>
-    <p class="muted">혼자 판단하기에는 숫자가 너무 작았고, 반대로 그 숫자에 기대고 싶은 마음은 컸습니다.
-    그래서 이리저리 물어봤습니다. 같은 질문을, 여러 곳에.</p>
-    <blockquote class="story">
-      <p>피클에 묻고, 제미나이에 묻고, 클로드에 묻고… 그리고 그제서야 현답을 얻게 되었다는…</p>
-    </blockquote>
-    <div class="ask" aria-label="여러 곳에 물어본 뒤 얻은 답">
-      <span class="chip"><i>🥒</i>피클</span>
-      <span class="chip"><i>✦</i>제미나이</span>
-      <span class="chip"><i>✳</i>클로드</span>
-      <span class="arrow">→</span>
-      <span class="ans">그제서야 현답</span>
-    </div>
-    <p>돌아온 이야기는 대체로 같은 방향이었습니다. 플라이가 물속에서 혼자 떨어지는 게 아니라는 것.</p>
-
-    <div class="insight">
-      <div class="k">THE ANSWER</div>
-      <h3>물속에서 플라이는 혼자 떨어지지 않는다</h3>
-      <p>라인과 같은 많은 변수에 묻히고, 티펫의 저항에 수류와 바람, 털에 낀 기포까지 겹칩니다.
-      플라이의 무게는 그 여러 겹 가운데 한 겹일 가능성이 큽니다.</p>
-      <p>해외 리뷰(<b>Fischer's Flies</b>)에서도 더 큰 3mm 비드조차 60cm 물속에서 5cm 남짓한 차이였다고 합니다.
-      급등한 텅스텐 가격에 맞선 가성비 좋은 대안으로 소개하며, 침강 차이보다는 원가와 쓰임새에 무게를 둔 이야기였습니다.</p>
-      <p>물론 낚시란 변수가 워낙 많아 단정 지을 순 없겠지만,
-      이 미세한 차이에 큰 운용 의미를 싣기엔 무리가 있어 보입니다.</p>
-    </div>
-  </section>
-
-  <!-- 04 WHAT IS IT FOR -->
-  <section>
-    <div class="chap"><span class="no">CHAPTER 04</span><h2>그럼, 현실적인 용도는 무엇인가</h2><span class="en">WHAT IS IT FOR</span></div>
-    <p class="muted">기대가 빗나갔다고 이 비드가 쓸모없다는 뜻은 아닙니다. 자리를 바꿔 보면, 쓸 곳은 꽤 또렷합니다.</p>
-    <div class="uses">
-      <div class="use">
-        <div class="no">USE 01</div>
-        <h3>최근에 품귀현상을 빚고 있는 텅스텐 비드의 대체품</h3>
-        <p>텅스텐 값이 오르고 물건도 귀해진 요즘, 지그훅에 그대로 지나가는 슬로티드 스테인리스는
-        꽤 반가운 자리입니다. 큰 무게를 앞세우기보다, 텅스텐이 비어 있는 칸을 채워 주는 쪽으로 쓰면 좋겠습니다.</p>
-        <span class="tagline">사실 결국 용도는 이것</span>
-      </div>
-      <div class="use">
-        <div class="no">USE 02</div>
-        <h3>수면층에서 수중으로 가라앉는 플라이의 운영에 다소 도움</h3>
-        <p>텅스텐보다 비중이 낮으니, 수면층에서 수중으로 가라앉는 플라이의 운영에 다소 도움이 되는 정도로 보입니다.
-        가볍게 시작해 천천히 내려보내고 싶을 때의 선택지.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EPILOGUE -->
-  <section>
-    <div class="chap"><span class="no">EPILOGUE</span><h2>저울이 없었더라면</h2><span class="en">IF THERE HAD BEEN NO SCALE</span></div>
-    <div class="verdict">
-      <div class="en">WHAT THE SCALE LEFT BEHIND</div>
-      <blockquote class="quote">
-        <p>그 때문에 돈 들여 저울까지 샀는데… 저울이 없었더라면, 나는 빗나간 화살이 과녁을 꿰뚫었다고 생각하고 낚시하지 않았을까?</p>
-        <p>물론 그렇다고 송어가 안 낚이는 건 아니겠지만…</p>
-      </blockquote>
-      <p>감이 아닌 숫자로 기준을 바로잡고, 착각 없이 다음 시즌을 맞이하게 된 것.
-      이번 저울이 남긴 가장 큰 수확이 아닐까 싶습니다.</p>
-      <p>빗나간 화살이었더라도, 그 화살이 얼마나 빗나갔는지 알게 되었으니 —
-      다음 시즌의 첫 화살은 조금 더 정직해질 것을 기대해 봅니다.</p>
-    </div>
-  </section>
-
-  <nav class="hubnav bottom" aria-label="허브 이동">
-    <a href="./">← Research</a>
-    <a class="home" href="../">CADDIS-GR LAB 홈</a>
-  </nav>
-
-  <footer>
-    <span>CADDIS-GR LAB · Stillwater Fly Fishing Research Lab</span>
-    <span class="mono">2026.12.25 실측 · 2026.12.28 개정 · BEAD WEIGHT LOG</span>
-  </footer>
-</div>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="사진 크게 보기">
-  <button type="button" class="close" id="lightboxClose" aria-label="닫기">✕</button>
-  <div>
-    <img id="lightboxImg" alt="" />
-    <div class="cap" id="lightboxCap"></div>
-  </div>
-</div>
-
-<script>
-(function(){
-  "use strict";
-
-  /* unit toggle */
-  var nums = document.querySelectorAll(".bar-row .num");
-  var btnMg = document.getElementById("unitMg");
-  var btnG = document.getElementById("unitG");
-  function setUnit(unit){
-    btnMg.setAttribute("aria-pressed", unit==="mg" ? "true" : "false");
-    btnG.setAttribute("aria-pressed", unit==="g" ? "true" : "false");
-    nums.forEach(function(n){
-      var mg = parseInt(n.getAttribute("data-mg"), 10);
-      if(unit==="mg"){ n.innerHTML = mg + "<small> mg</small>"; }
-      else { n.innerHTML = (mg/1000).toFixed(3) + "<small> g</small>"; }
-    });
-  }
-  btnMg.addEventListener("click", function(){ setUnit("mg"); });
-  btnG.addEventListener("click", function(){ setUnit("g"); });
-
-  /* lightbox */
-  var lb = document.getElementById("lightbox");
-  var lbImg = document.getElementById("lightboxImg");
-  var lbCap = document.getElementById("lightboxCap");
-  document.querySelectorAll("button.ph").forEach(function(b){
-    b.addEventListener("click", function(){
-      lbImg.src = b.getAttribute("data-full");
-      lbImg.alt = b.getAttribute("data-cap") || "";
-      lbCap.textContent = b.getAttribute("data-cap") || "";
-      lb.classList.add("open");
-    });
-  });
-  function closeLb(){ lb.classList.remove("open"); lbImg.removeAttribute("src"); }
-  document.getElementById("lightboxClose").addEventListener("click", closeLb);
-  lb.addEventListener("click", function(e){ if(e.target === lb) closeLb(); });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLb(); });
-})();
-</script>
+    <script>
+        function openLb(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLb() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.getElementById('lightbox-img').src = '';
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLb();
+        });
+    </script>
 </body>
 </html>

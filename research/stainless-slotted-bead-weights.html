@@ -120,6 +120,10 @@
         }
         .hero-meta span { white-space: nowrap; }
         .hero-meta .sep { margin: 0 8px; color: rgba(255,255,255,0.25); }
+        @media(max-width:640px) {
+            .hero-meta .sep { display: none; }
+            .hero-meta span { display: inline-block; margin: 0 10px 2px 0; }
+        }
 
         /* Container */
         .content-wrap {
@@ -418,6 +422,45 @@
         .spec-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
         .spec-table .val { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--ink); white-space: nowrap; }
         .spec-table .hi { color: var(--red-accent); font-weight: 500; }
+        @media(max-width:640px) {
+            .spec-table-wrap { border: none; border-radius: 0; overflow: visible; background: #ffffff; border: 1px solid var(--rule); }
+            .spec-table thead { display: none; }
+            .spec-table, .spec-table tbody, .spec-table tr, .spec-table td { display: block; width: 100%; }
+            .spec-table tr { padding: 13px 16px; border-bottom: 1px solid var(--rule); background: #ffffff; }
+            .spec-table tr:nth-child(even) td { background: transparent; }
+            .spec-table tr:last-child { border-bottom: none; }
+            .spec-table td {
+                border: none;
+                padding: 3px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 14px;
+                text-align: right;
+                font-size: 13.5px;
+                background: transparent !important;
+            }
+            .spec-table td::before {
+                content: attr(data-label);
+                font-family: 'DM Mono', monospace;
+                font-size: 10px;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                color: var(--ink-soft);
+                text-align: left;
+                flex-shrink: 0;
+            }
+            .spec-table td:first-child {
+                display: block;
+                text-align: left;
+                white-space: normal;
+                font-size: 15.5px;
+                font-weight: 700;
+                color: var(--navy);
+                padding-bottom: 5px;
+            }
+            .spec-table td:first-child::before { display: none; }
+        }
         .table-note {
             font-size: 13px;
             color: var(--ink-soft);
@@ -441,7 +484,7 @@
             font-family: 'DM Serif Display', serif;
             font-size: 5.5rem;
             line-height: .7;
-            color: rgba(24,35,60,0.07);
+            color: rgba(24,35,60,0.05);
             position: absolute;
             top: 20px;
             left: 14px;
@@ -552,6 +595,7 @@
             gap: 18px;
             flex-wrap: wrap;
         }
+        .v1-box > div:first-child { flex: 1 1 360px; min-width: 0; }
         .v1-box-label {
             font-family: 'DM Mono', monospace;
             font-size: 10px;
@@ -782,6 +826,9 @@
             .top-strip { padding: 12px 18px; }
             .note-list strong { min-width: 88px; }
         }
+        @media(max-width:480px) {
+            .top-strip .strip-tag { display: none; }
+        }
     </style>
 <script data-goatcounter="https://caddis-gr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -948,27 +995,27 @@
                     <tbody>
                         <tr>
                             <td>브라스 비드</td>
-                            <td>기존 사용 · 일자 구멍</td>
-                            <td class="val">0.033g <span style="color:var(--ink-soft)">(33mg)</span></td>
-                            <td>비교 기준</td>
+                            <td data-label="규격">기존 사용 · 일자 구멍</td>
+                            <td data-label="실측 (1개)" class="val">0.033g <span style="color:var(--ink-soft)">(33mg)</span></td>
+                            <td data-label="메모">비교 기준</td>
                         </tr>
                         <tr>
                             <td>스테인리스 코퍼</td>
-                            <td>Fulling Mill 2.5mm · 슬로티드</td>
-                            <td class="val hi">0.034g (34mg)</td>
-                            <td>브라스와 1mg 차이</td>
+                            <td data-label="규격">Fulling Mill 2.5mm · 슬로티드</td>
+                            <td data-label="실측 (1개)" class="val hi">0.034g (34mg)</td>
+                            <td data-label="메모">브라스와 1mg 차이</td>
                         </tr>
                         <tr>
                             <td>스테인리스 형광 오렌지</td>
-                            <td>Fulling Mill 2.5mm · 슬로티드 · 도장</td>
-                            <td class="val hi">0.043g (43mg)</td>
-                            <td>코퍼보다 +9mg</td>
+                            <td data-label="규격">Fulling Mill 2.5mm · 슬로티드 · 도장</td>
+                            <td data-label="실측 (1개)" class="val hi">0.043g (43mg)</td>
+                            <td data-label="메모">코퍼보다 +9mg</td>
                         </tr>
                         <tr>
                             <td>텅스텐 비드</td>
-                            <td>기존 사용 · 슬로티드</td>
-                            <td class="val">0.075g <span style="color:var(--ink-soft)">(75mg)</span></td>
-                            <td>비교 기준</td>
+                            <td data-label="규격">기존 사용 · 슬로티드</td>
+                            <td data-label="실측 (1개)" class="val">0.075g <span style="color:var(--ink-soft)">(75mg)</span></td>
+                            <td data-label="메모">비교 기준</td>
                         </tr>
                     </tbody>
                 </table>
